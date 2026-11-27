@@ -1,0 +1,31 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Local databases and uploaded runtime files
+*.db
+*.sqlite
+*.sqlite3
+backend/uploads/
+
+# Logs and temporary files
+*.log
+.npm/
+.vite/
+
+# Operating system files
+.DS_Store
+Thumbs.db

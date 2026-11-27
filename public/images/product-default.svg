@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-labelledby="title description">
+  <title id="title">Gambar produk My Fam</title>
+  <desc id="description">Ilustrasi buku terbuka dengan hati dan bintang</desc>
+  <rect width="800" height="600" fill="#f3f5ef"/>
+  <circle cx="400" cy="275" r="155" fill="#e1efe4"/>
+  <path d="M240 210c55-24 112-24 160 6v190c-48-30-105-30-160-6V210Zm320 0c-55-24-112-24-160 6v190c48-30 105-30 160-6V210Z" fill="#fff" stroke="#45594a" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M400 239v167" stroke="#45594a" stroke-width="12"/>
+  <path d="M400 331c-25-22-58-45-58-70 0-17 13-29 29-29 13 0 23 8 29 20 6-12 16-20 29-20 16 0 29 12 29 29 0 25-33 48-58 70Z" fill="#ff7b71"/>
+  <path d="m286 141 11 22 24 4-17 17 4 24-22-11-22 11 4-24-17-17 24-4 11-22Zm229 324 8 16 18 3-13 13 3 18-16-9-16 9 3-18-13-13 18-3 8-16Z" fill="#f4c95d"/>
+  <text x="400" y="506" text-anchor="middle" fill="#45594a" font-family="Arial, sans-serif" font-size="24" font-weight="700">My Fam</text>
+</svg>

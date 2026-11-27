@@ -1,0 +1,727 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Produk Lengkap — My Fam</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sunshine': '#FF6B6B',
+        'lemon': '#4ECDC4',
+        'sunshine-container': '#FFEDEB',
+        'on-sunshine-container': '#4A0008',
+        'light-primary': '#006A65',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4ECDC4',
+        'light-on-primary-container': '#003734',
+        'light-secondary': '#292F36',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#4ECDC4',
+        'light-on-secondary-container': '#003734',
+        'light-tertiary': '#AE2F34',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDEB',
+        'light-on-tertiary-container': '#68000F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#292F36',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#D5DAE4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F7FA',
+        'light-surface-container': '#E9EEF4',
+        'light-surface-container-high': '#E0E7EF',
+        'light-surface-container-highest': '#D7E0EA',
+        'light-on-surface': '#292F36',
+        'light-surface-variant': '#D7E5E3',
+        'light-on-surface-variant': '#3D4948',
+        'light-outline': '#54615F',
+        'light-outline-variant': '#BCC9C7',
+        'light-inverse-surface': '#292F36',
+        'light-inverse-on-surface': '#ECF1FA',
+        'light-inverse-primary': '#5DD9D0',
+        'dark-primary': '#6EE9E0',
+        'dark-on-primary': '#003734',
+        'dark-primary-container': '#4ECDC4',
+        'dark-on-primary-container': '#003734',
+        'dark-secondary': '#FFB3B0',
+        'dark-on-secondary': '#68000F',
+        'dark-secondary-container': '#901822',
+        'dark-on-secondary-container': '#FFEDEB',
+        'dark-tertiary': '#FF6B6B',
+        'dark-on-tertiary': '#2D0005',
+        'dark-tertiary-container': '#8C1520',
+        'dark-on-tertiary-container': '#FFEDEB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0E141A',
+        'dark-on-background': '#DDE3EC',
+        'dark-surface': '#0E141A',
+        'dark-surface-dim': '#0E141A',
+        'dark-surface-bright': '#343A41',
+        'dark-surface-container-lowest': '#090F15',
+        'dark-surface-container-low': '#161C23',
+        'dark-surface-container': '#1A2027',
+        'dark-surface-container-high': '#252B31',
+        'dark-surface-container-highest': '#2F353C',
+        'dark-on-surface': '#DDE3EC',
+        'dark-surface-variant': '#3D4948',
+        'dark-on-surface-variant': '#BCC9C7',
+        'dark-outline': '#869391',
+        'dark-outline-variant': '#3D4948',
+        'dark-inverse-surface': '#DDE3EC',
+        'dark-inverse-on-surface': '#292F36',
+        'dark-inverse-primary': '#006A65',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Poppins:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-light-secondary text-light-on-secondary py-gutter-xs px-gutter-md text-center">
+    <p class="font-body text-label-sm" data-design-text-token="label-sm">
+      Gratis ongkir seluruh Jawa &amp; subsidi ongkir luar pulau untuk Paket Bundling · QRIS, E-Wallet, &amp; VA Bank
+    </p>
+  </div>
+
+  <!-- Sticky Header (Shell Parity) -->
+  <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+    <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="../landing-page/TumbuhBacaLanding.html" class="flex items-center gap-gutter-sm shrink-0">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0 rounded-md">
+          <rect width="40" height="40" rx="10" fill="#292F36"></rect>
+          <path d="M9 14.5C9 12.8431 10.3431 11.5 12 11.5H19V28.5H12C10.3431 28.5 9 27.1569 9 25.5V14.5Z" fill="#4ECDC4"></path>
+          <path d="M21 11.5H28C29.6569 11.5 31 12.8431 31 14.5V25.5C31 27.1569 29.6569 28.5 28 28.5H21V11.5Z" fill="#FFFFFF"></path>
+          <path d="M20 24.5C18 22.8 15.5 21.3 15.5 19.3C15.5 18.1 16.4 17.2 17.5 17.2C18.4 17.2 19.3 17.7 20 18.6C20.7 17.7 21.6 17.2 22.5 17.2C23.6 17.2 24.5 18.1 24.5 19.3C24.5 21.3 22 22.8 20 24.5Z" fill="#FF6B6B"></path>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-light-on-surface leading-none" data-design-text-token="title-lg">My Fam</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Buku Edukasi Anak 1–12 Thn</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="#" onclick="setAgeFilter(&#39;1-3&#39;)" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change">Usia 1–3</a>
+        <a href="#" onclick="setAgeFilter(&#39;4-6&#39;)" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change">Usia 4–6</a>
+        <a href="#" onclick="setAgeFilter(&#39;7-9&#39;)" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change">Usia 7–9</a>
+        <a href="#" onclick="setAgeFilter(&#39;10-12&#39;)" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change">Usia 10–12</a>
+        <a href="../landing-page/TumbuhBacaLanding.html#bundling" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change">Paket Bundling</a>
+        <a href="../landing-page/TumbuhBacaLanding.html#testimoni" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change">Testimoni &amp; FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="#catalog-search" aria-label="Cari buku" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+        </a>
+        <a href="../auth-login/Masuk.html" class="hidden sm:inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Masuk</span>
+        </a>
+        <a href="../checkout/KeranjangCheckout.html" aria-label="Keranjang Belanja" class="relative inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container hover:text-light-on-primary-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+          <span id="cart-count" class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">2</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 py-gutter-xl">
+    <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-lg">
+
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant">
+        <a href="../landing-page/TumbuhBacaLanding.html" class="hover:text-light-primary">Beranda</a>
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+        <span class="text-light-on-surface">Katalog Produk Lengkap</span>
+      </nav>
+
+      <!-- Page Header + Search & Sort -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+            Katalog Buku &amp; Paket Edukasi
+          </h1>
+          <p id="result-count" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Menampilkan 6 koleksi pilihan untuk usia 1–12 tahun
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+          <div class="relative w-full sm:w-[260px]">
+            <span class="material-symbols-outlined text-[18px] text-light-outline absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input type="search" id="catalog-search" oninput="applyCatalogFilters()" placeholder="Cari judul atau format..." class="w-full min-h-[44px] pl-10 pr-4 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-0">
+          </div>
+          <select id="catalog-sort" onchange="sortCatalog()" aria-label="Urutkan produk" class="min-h-[44px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg text-light-on-surface focus:border-light-primary focus:ring-0">
+            <option value="popular">Paling Populer</option>
+            <option value="low">Harga Terendah</option>
+            <option value="high">Harga Tertinggi</option>
+            <option value="az">Nama A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Main Catalog Layout: Sidebar + Product Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Filter Sidebar -->
+        <aside class="lg:col-span-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Filter Katalog</h2>
+            <button type="button" onclick="resetCatalogFilters()" class="font-label text-label-sm text-light-primary hover:underline">Reset</button>
+          </div>
+
+          <!-- Age Group Filter -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Rentang Usia Anak</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <button type="button" data-age-btn="all" onclick="setAgeFilter(&#39;all&#39;)" class="age-filter-btn text-left px-gutter-md py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">Semua Usia</button>
+              <button type="button" data-age-btn="1-3" onclick="setAgeFilter(&#39;1-3&#39;)" class="age-filter-btn text-left px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-lg">1–3 Tahun</button>
+              <button type="button" data-age-btn="4-6" onclick="setAgeFilter(&#39;4-6&#39;)" class="age-filter-btn text-left px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-lg">4–6 Tahun</button>
+              <button type="button" data-age-btn="7-9" onclick="setAgeFilter(&#39;7-9&#39;)" class="age-filter-btn text-left px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-lg">7–9 Tahun</button>
+              <button type="button" data-age-btn="10-12" onclick="setAgeFilter(&#39;10-12&#39;)" class="age-filter-btn text-left px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-lg">10–12 Tahun</button>
+            </div>
+          </div>
+
+          <!-- Format Filter -->
+          <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Format Buku</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" value="board" onchange="applyCatalogFilters()" class="fmt-cb rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span class="font-body text-body-md">Board Book</span>
+              </label>
+              <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" value="wipe" onchange="applyCatalogFilters()" class="fmt-cb rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span class="font-body text-body-md">Wipe-Clean</span>
+              </label>
+              <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" value="komik" onchange="applyCatalogFilters()" class="fmt-cb rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span class="font-body text-body-md">Komik Sains</span>
+              </label>
+              <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" value="ensiklopedia" onchange="applyCatalogFilters()" class="fmt-cb rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span class="font-body text-body-md">Ensiklopedia</span>
+              </label>
+              <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" value="bundling" onchange="applyCatalogFilters()" class="fmt-cb rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span class="font-body text-body-md">Paket Bundling</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Price Range Filter -->
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Rentang Harga</span>
+              <span id="price-range-label" class="font-mono text-mono-sm text-light-primary tabular-nums">Maks Rp 500rb</span>
+            </div>
+            <input type="range" id="price-max-slider" min="100000" max="500000" step="25000" value="500000" oninput="syncPriceSlider(this.value)" aria-label="Batas harga maksimal" class="w-full accent-light-primary cursor-pointer">
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="price-min" class="font-label text-label-sm text-light-on-surface-variant">Min (Rp)</label>
+                <input type="number" id="price-min" min="0" step="10000" placeholder="0" oninput="applyCatalogFilters()" class="w-full min-h-10 px-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-0">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="price-max" class="font-label text-label-sm text-light-on-surface-variant">Maks (Rp)</label>
+                <input type="number" id="price-max" min="0" step="10000" value="500000" placeholder="500000" oninput="syncPriceInput(this.value)" class="w-full min-h-10 px-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-0">
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <button type="button" onclick="setPricePreset(0, 150000)" class="price-preset-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-light-primary">&lt; Rp 150rb</button>
+              <button type="button" onclick="setPricePreset(150000, 300000)" class="price-preset-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-light-primary">150rb–300rb</button>
+              <button type="button" onclick="setPricePreset(300000, 500000)" class="price-preset-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-light-primary">&gt; Rp 300rb</button>
+            </div>
+          </div>
+
+          <!-- Sorting in Sidebar -->
+          <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Urutkan Produk</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input type="radio" name="sidebar-sort" value="popular" checked onchange="setSidebarSort(this.value)" class="border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span class="font-body text-body-md">Paling Populer</span>
+              </label>
+              <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input type="radio" name="sidebar-sort" value="low" onchange="setSidebarSort(this.value)" class="border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span class="font-body text-body-md">Harga Terendah</span>
+              </label>
+              <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input type="radio" name="sidebar-sort" value="high" onchange="setSidebarSort(this.value)" class="border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span class="font-body text-body-md">Harga Tertinggi</span>
+              </label>
+              <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input type="radio" name="sidebar-sort" value="az" onchange="setSidebarSort(this.value)" class="border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span class="font-body text-body-md">Nama A–Z</span>
+              </label>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <section class="lg:col-span-9 flex flex-col gap-gutter-lg">
+          <div id="product-list-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-md items-stretch">
+
+            <!-- Item 1 -->
+            <article data-age="1-3" data-format="board" data-price="125000" data-name="hewan nusantara board book" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-item bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="relative bg-light-surface-container-low rounded-md overflow-hidden aspect-[4/3]">
+                  <a href="../product-detail/DetailProduk.html?produk=hewan-nusantara" class="block w-full h-full">
+                    <img referrerpolicy="no-referrer" src="https://lh3.googleusercontent.com/aida/ALJJyrDEhe5WX5S8VryvvRX1Q_0RyOrHIalePNuyNEI700UbrWf8FEvgpviTqH-2D88hs19wscV6bfPCyAbrNHPGjiuHmQC_2iWGixhGxZX27PDEiu1vWx9zSSwmDLb5DIVawmpSYuW29oKs9N6e3AOxjBGUzW_AoYOEudhgJet31RRGOSNCv1U6xJMWSYwzfAUXKVP5qc89vrfDyY3hrrLby45iLxtYySlspE-KCtMyH7n2foe-QyuQpNWemNUEo8Okrw" alt="Hewan Nusantara" class="w-full h-full object-cover">
+                  </a>
+                  <button type="button" onclick="toggleWishlist(this)" aria-label="Simpan ke Wishlist" aria-pressed="false" class="wishlist-btn absolute top-2 right-2 inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest/95 border border-light-outline-variant text-light-on-surface hover:border-sunshine hover:text-sunshine transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+                  </button>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-label text-label-sm bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-gutter-xs rounded-full">Usia 1–3 Thn</span>
+                  <span class="font-label text-label-sm bg-light-tertiary-container text-light-on-tertiary-container px-gutter-sm py-gutter-xs rounded-full">Board Book</span>
+                </div>
+                <header>
+                  <a href="../product-detail/DetailProduk.html?produk=hewan-nusantara" class="hover:text-light-primary">
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Hewan Nusantara</h3>
+                  </a>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Board book tebal tahan gigit untuk kosakata awal balita.</p>
+                </header>
+                <div class="flex items-center gap-gutter-xs" aria-label="Rating 4.9 dari 5 bintang">
+                  <div class="flex items-center text-sunshine">
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  </div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">4.9 (184)</span>
+                </div>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span class="font-title text-title-md text-light-primary tabular-nums">Rp 125.000</span>
+                <button type="button" onclick="addCatalogCart()" class="inline-flex items-center justify-center min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container hover:text-light-on-primary-container transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Item 2 -->
+            <article data-age="4-6" data-format="wipe" data-price="145000" data-name="pintar tulis hapus wipe clean" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-item bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="relative bg-light-surface-container-low rounded-md overflow-hidden aspect-[4/3]">
+                  <a href="../product-detail/DetailProduk.html?produk=pintar-tulis-hapus" class="block w-full h-full">
+                    <img referrerpolicy="no-referrer" src="https://lh3.googleusercontent.com/aida/ALJJyrA8o0RuazXj_Vjm6_g1oek32d8ldNpi491QKlyNyFpY9Tub00dQaj9JOpGyvlTzG6szTLXVWwGN8SouNbjKaZfXXSQr6zEUat-eqvOPltWDioVtMl-vfhwR5nC5xKJKCaV1FiIFCGQ7TxB4xncilxNlcduxr8HFVBs9tNz4hsdwohN6EDwqkxweVu352xN-sw9iXPb8bPW6onz-wKrLNgkttMWo8M-r7247IJnDwl1IdC5KE_10cZbaiknBz8h6YpUw" alt="Pintar Tulis-Hapus" class="w-full h-full object-cover">
+                  </a>
+                  <button type="button" onclick="toggleWishlist(this)" aria-label="Simpan ke Wishlist" aria-pressed="false" class="wishlist-btn absolute top-2 right-2 inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest/95 border border-light-outline-variant text-light-on-surface hover:border-sunshine hover:text-sunshine transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+                  </button>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-label text-label-sm bg-sunshine-container text-on-sunshine-container px-gutter-sm py-gutter-xs rounded-full">Usia 4–6 Thn</span>
+                  <span class="font-label text-label-sm bg-light-tertiary-container text-light-on-tertiary-container px-gutter-sm py-gutter-xs rounded-full">Wipe-Clean</span>
+                </div>
+                <header>
+                  <a href="../product-detail/DetailProduk.html?produk=pintar-tulis-hapus" class="hover:text-light-primary">
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Pintar Tulis-Hapus</h3>
+                  </a>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Aktivitas menulis &amp; berhitung berulang untuk persiapan TK/SD.</p>
+                </header>
+                <div class="flex items-center gap-gutter-xs" aria-label="Rating 4.8 dari 5 bintang">
+                  <div class="flex items-center text-sunshine">
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  </div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">4.8 (142)</span>
+                </div>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span class="font-title text-title-md text-light-primary tabular-nums">Rp 145.000</span>
+                <button type="button" onclick="addCatalogCart()" class="inline-flex items-center justify-center min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container hover:text-light-on-primary-container transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Item 3 -->
+            <article data-age="7-9" data-format="komik" data-price="138000" data-name="bumi antariksa komik sains" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-item bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="relative bg-light-surface-container-low rounded-md overflow-hidden aspect-[4/3]">
+                  <a href="../product-detail/DetailProduk.html?produk=bumi-antariksa" class="block w-full h-full">
+                    <img referrerpolicy="no-referrer" src="https://lh3.googleusercontent.com/aida/ALJJyrA1Er_kCw4XWd-YG2WiEeefCSsB7fkroYtVrJRDOsGTUn8yLaUgAr1QA_zbFxeuF5mtveVJLJMJhoU19Owc9eZsBGIQAHj978I71KIO6gwh2LyFgrVCy8URUR9NMDepXGLFAiMA1dHtfwbTK3Aam1msdFsOlw6mhSvLC5WPZWxsihZi-mBfUb3MV60vZwOnQx9n-lOfJA6uuWqgtzMzIBV7rvmtKufcVOkMiBhmnL0H4ShSacuyhTWySqMi" alt="Bumi &amp; Antariksa" class="w-full h-full object-cover">
+                  </a>
+                  <button type="button" onclick="toggleWishlist(this)" aria-label="Simpan ke Wishlist" aria-pressed="false" class="wishlist-btn absolute top-2 right-2 inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest/95 border border-light-outline-variant text-light-on-surface hover:border-sunshine hover:text-sunshine transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+                  </button>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-label text-label-sm bg-light-tertiary-container text-light-on-tertiary-container px-gutter-sm py-gutter-xs rounded-full">Usia 7–9 Thn</span>
+                  <span class="font-label text-label-sm bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-gutter-xs rounded-full">Komik Sains</span>
+                </div>
+                <header>
+                  <a href="../product-detail/DetailProduk.html?produk=bumi-antariksa" class="hover:text-light-primary">
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Bumi &amp; Antariksa</h3>
+                  </a>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Komik fakta sains yang menumbuhkan rasa ingin tahu &amp; logika.</p>
+                </header>
+                <div class="flex items-center gap-gutter-xs" aria-label="Rating 4.9 dari 5 bintang">
+                  <div class="flex items-center text-sunshine">
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  </div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">4.9 (96)</span>
+                </div>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span class="font-title text-title-md text-light-primary tabular-nums">Rp 138.000</span>
+                <button type="button" onclick="addCatalogCart()" class="inline-flex items-center justify-center min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container hover:text-light-on-primary-container transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Item 4 -->
+            <article data-age="10-12" data-format="ensiklopedia" data-price="165000" data-name="jurnal eksplorasi ensiklopedia" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-item bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="relative bg-light-surface-container-low rounded-md overflow-hidden aspect-[4/3]">
+                  <a href="../product-detail/DetailProduk.html?produk=jurnal-eksplorasi" class="block w-full h-full">
+                    <img referrerpolicy="no-referrer" src="https://lh3.googleusercontent.com/aida/ALJJyrCVnGVRg4UtuEczWDbQjOdkIp8Pie4rh0QU8x_Eu2Em_waPuXu2HKbT0S5o_3QWtJywAI8t3ODPxLXPKaQmwzJyUNf5bX4ftJpBJbiaJcbFB1nxEXwK6PpzHcUTSot5oT-2AX4BLtTj2RiVh9rROZ_PVtrCiEUkSVbH21Et6-PpFVstNIt4n90dB3u3DtnzF5M2Ia5OyK-CulWSYJZnSZHawKORhuZYc5kwx-uQ2xnkvhpB-ixYTcAA_B9q8A" alt="Jurnal Eksplorasi" class="w-full h-full object-cover">
+                  </a>
+                  <button type="button" onclick="toggleWishlist(this)" aria-label="Simpan ke Wishlist" aria-pressed="false" class="wishlist-btn absolute top-2 right-2 inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest/95 border border-light-outline-variant text-light-on-surface hover:border-sunshine hover:text-sunshine transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+                  </button>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-label text-label-sm bg-light-surface-variant text-light-on-surface-variant px-gutter-sm py-gutter-xs rounded-full">Usia 10–12 Thn</span>
+                  <span class="font-label text-label-sm bg-light-tertiary-container text-light-on-tertiary-container px-gutter-sm py-gutter-xs rounded-full">Ensiklopedia</span>
+                </div>
+                <header>
+                  <a href="../product-detail/DetailProduk.html?produk=jurnal-eksplorasi" class="hover:text-light-primary">
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Jurnal Eksplorasi</h3>
+                  </a>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Wawasan mendalam &amp; kepercayaan diri praremaja.</p>
+                </header>
+                <div class="flex items-center gap-gutter-xs" aria-label="Rating 4.8 dari 5 bintang">
+                  <div class="flex items-center text-sunshine">
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  </div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">4.8 (73)</span>
+                </div>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span class="font-title text-title-md text-light-primary tabular-nums">Rp 165.000</span>
+                <button type="button" onclick="addCatalogCart()" class="inline-flex items-center justify-center min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container hover:text-light-on-primary-container transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Item 5 -->
+            <article data-age="1-3" data-format="bundling" data-price="445000" data-name="paket tumbuh cerdas bundling" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-item bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="relative bg-light-surface-container-low rounded-md overflow-hidden aspect-[4/3]">
+                  <a href="../product-detail/DetailProduk.html?produk=paket-tumbuh-cerdas" class="block w-full h-full">
+                    <img referrerpolicy="no-referrer" src="https://lh3.googleusercontent.com/aida/ALJJyrB8rsTDNIPnBash1VQhmrJae_JC45AgIkg3107vJJarqk6kF7Ck9Io9-4qy7DP0sI7BmrsCn92y5hPj8ACSDjfYqvlLyumeHTL4mxDkglaAZF0SnSHNsbLbR4CrFsJbcWU-cNRg_cwRmSjSavjjkuZRNySXAqdUTGHcmb9aH2_QHFU9FWSAWvUt68yZTFxPYk6oK_yLGhAbFSEV9KtrRsAKVX4dryWaQ1nyunGQdhJCdGYf-VP4cZsj3Or1K-KQ0g" alt="Paket Tumbuh Cerdas" class="w-full h-full object-cover">
+                  </a>
+                  <button type="button" onclick="toggleWishlist(this)" aria-label="Simpan ke Wishlist" aria-pressed="false" class="wishlist-btn absolute top-2 right-2 inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest/95 border border-light-outline-variant text-light-on-surface hover:border-sunshine hover:text-sunshine transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+                  </button>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-label text-label-sm bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-gutter-xs rounded-full">Usia 1–6 Thn</span>
+                  <span class="font-label text-label-sm bg-sunshine text-on-sunshine-container px-gutter-sm py-gutter-xs rounded-full">Paket Bundling</span>
+                </div>
+                <header>
+                  <a href="../product-detail/DetailProduk.html?produk=paket-tumbuh-cerdas" class="hover:text-light-primary">
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Paket Tumbuh Cerdas</h3>
+                  </a>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">4 buku utama + flashcard kayu + bungkus kado eksklusif.</p>
+                </header>
+                <div class="flex items-center gap-gutter-xs" aria-label="Rating 5.0 dari 5 bintang">
+                  <div class="flex items-center text-sunshine">
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  </div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">5.0 (215)</span>
+                </div>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span class="font-title text-title-md text-light-primary tabular-nums">Rp 445.000</span>
+                <button type="button" onclick="addCatalogCart()" class="inline-flex items-center justify-center min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container hover:text-light-on-primary-container transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Item 6 -->
+            <article data-age="4-6" data-format="board" data-price="135000" data-name="cerita emosi bersama keluarga" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-item bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="relative bg-light-surface-container-low rounded-md overflow-hidden aspect-[4/3]">
+                  <a href="../product-detail/DetailProduk.html?produk=cerita-emosi" class="block w-full h-full">
+                    <img referrerpolicy="no-referrer" src="https://lh3.googleusercontent.com/aida/ALJJyrB_G6mcNCFwy5Xo7IlM0bBFmk6he6HkJq9YTepczgfHgZteXP4ZJxn2y4SNDv6OIjItY0Q1sMpOn-2z40ixlZA-WrxDQm-xqvyUSP9lQCoclhCwzEhe7Lt7KRKqFRT8101knPBe3WltutrvU8yWcxOCBpCTgroLiJzOBXM4z1D8gjgFjKL8K43JM39JziMyWywHyOXGJZa06Ccy3FqxfI-9nltqcUqSbEX11bK2lmuIMMfNdildqlf27uS2zSg" alt="Cerita Emosi Keluarga" class="w-full h-full object-cover">
+                  </a>
+                  <button type="button" onclick="toggleWishlist(this)" aria-label="Simpan ke Wishlist" aria-pressed="false" class="wishlist-btn absolute top-2 right-2 inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest/95 border border-light-outline-variant text-light-on-surface hover:border-sunshine hover:text-sunshine transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+                  </button>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-label text-label-sm bg-sunshine-container text-on-sunshine-container px-gutter-sm py-gutter-xs rounded-full">Usia 4–6 Thn</span>
+                  <span class="font-label text-label-sm bg-light-tertiary-container text-light-on-tertiary-container px-gutter-sm py-gutter-xs rounded-full">Board Book</span>
+                </div>
+                <header>
+                  <a href="../product-detail/DetailProduk.html?produk=cerita-emosi" class="hover:text-light-primary">
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Cerita Emosi Keluarga</h3>
+                  </a>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Mengenalkan empati &amp; komunikasi hangat sebelum tidur.</p>
+                </header>
+                <div class="flex items-center gap-gutter-xs" aria-label="Rating 4.9 dari 5 bintang">
+                  <div class="flex items-center text-sunshine">
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  </div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">4.9 (118)</span>
+                </div>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span class="font-title text-title-md text-light-primary tabular-nums">Rp 135.000</span>
+                <button type="button" onclick="addCatalogCart()" class="inline-flex items-center justify-center min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container hover:text-light-on-primary-container transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah</span>
+                </button>
+              </footer>
+            </article>
+
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer (Shell Parity) -->
+  <footer class="bg-light-surface-container border-t border-light-outline-variant py-gutter-xl">
+    <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 md:grid-cols-12 gap-gutter-lg">
+      <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+        <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">My Fam</span>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-design-text-token="body-md">
+          Kurasi buku edukasi anak usia 1–12 tahun untuk membantu keluarga Indonesia menumbuhkan cinta membaca sejak dini.
+        </p>
+      </div>
+      <div class="md:col-span-3 flex flex-col gap-gutter-xs">
+        <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Layanan Pelanggan</span>
+        <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">WhatsApp CS: 0812-3456-7890</span>
+        <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Senin–Sabtu, 08.00–20.00 WIB</span>
+      </div>
+      <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+        <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Metode Pembayaran</span>
+        <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+          <span class="font-label text-label-sm bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs rounded-sm">QRIS</span>
+          <span class="font-label text-label-sm bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs rounded-sm">GoPay</span>
+          <span class="font-label text-label-sm bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs rounded-sm">DANA</span>
+          <span class="font-label text-label-sm bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs rounded-sm">OVO</span>
+          <span class="font-label text-label-sm bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs rounded-sm">ShopeePay</span>
+          <span class="font-label text-label-sm bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs rounded-sm">VA Bank</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let selectedAge = 'all';
+    let cart = 2;
+
+    function addCatalogCart() {
+      cart += 1;
+      document.getElementById('cart-count').textContent = String(cart);
+    }
+
+    function setAgeFilter(age) {
+      selectedAge = age;
+      document.querySelectorAll('.age-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-age-btn') === age;
+        if (active) {
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          btn.classList.remove('bg-light-surface-container-low', 'text-light-on-surface');
+        } else {
+          btn.classList.remove('bg-light-primary', 'text-light-on-primary');
+          btn.classList.add('bg-light-surface-container-low', 'text-light-on-surface');
+        }
+      });
+      applyCatalogFilters();
+    }
+
+    function syncPriceSlider(val) {
+      document.getElementById('price-max').value = val;
+      document.getElementById('price-range-label').textContent = 'Maks Rp ' + Math.round(Number(val) / 1000) + 'rb';
+      applyCatalogFilters();
+    }
+
+    function syncPriceInput(val) {
+      const num = Math.max(0, Number(val) || 500000);
+      const clamped = Math.min(500000, Math.max(100000, num));
+      document.getElementById('price-max-slider').value = clamped;
+      document.getElementById('price-range-label').textContent = 'Maks Rp ' + Math.round(num / 1000) + 'rb';
+      applyCatalogFilters();
+    }
+
+    function setPricePreset(minVal, maxVal) {
+      document.getElementById('price-min').value = minVal > 0 ? minVal : '';
+      document.getElementById('price-max').value = maxVal;
+      document.getElementById('price-max-slider').value = Math.min(500000, Math.max(100000, maxVal));
+      document.getElementById('price-range-label').textContent = 'Maks Rp ' + Math.round(maxVal / 1000) + 'rb';
+      applyCatalogFilters();
+    }
+
+    function applyCatalogFilters() {
+      const q = (document.getElementById('catalog-search').value || '').toLowerCase().trim();
+      const fmts = Array.from(document.querySelectorAll('.fmt-cb:checked')).map(c => c.value);
+      const minPrice = Number(document.getElementById('price-min').value) || 0;
+      const maxPriceRaw = document.getElementById('price-max').value;
+      const maxPrice = maxPriceRaw === '' ? Infinity : Number(maxPriceRaw);
+      let visible = 0;
+      document.querySelectorAll('.catalog-item').forEach(item => {
+        const ageOk = selectedAge === 'all' || item.getAttribute('data-age') === selectedAge;
+        const fmtOk = fmts.length === 0 || fmts.includes(item.getAttribute('data-format'));
+        const name = item.getAttribute('data-name') || '';
+        const qOk = !q || name.includes(q);
+        const price = Number(item.getAttribute('data-price')) || 0;
+        const priceOk = price >= minPrice && price <= maxPrice;
+        const show = ageOk && fmtOk && qOk && priceOk;
+        item.classList.toggle('hidden', !show);
+        if (show) visible += 1;
+      });
+      document.getElementById('result-count').textContent = 'Menampilkan ' + visible + ' koleksi pilihan untuk usia 1–12 tahun';
+    }
+
+    function resetCatalogFilters() {
+      document.getElementById('catalog-search').value = '';
+      document.querySelectorAll('.fmt-cb').forEach(c => { c.checked = false; });
+      document.getElementById('price-min').value = '';
+      document.getElementById('price-max').value = '500000';
+      document.getElementById('price-max-slider').value = '500000';
+      document.getElementById('price-range-label').textContent = 'Maks Rp 500rb';
+      document.getElementById('catalog-sort').value = 'popular';
+      document.querySelectorAll('input[name="sidebar-sort"]').forEach(r => { r.checked = r.value === 'popular'; });
+      setAgeFilter('all');
+    }
+
+    function setSidebarSort(mode) {
+      document.getElementById('catalog-sort').value = mode;
+      sortCatalog();
+    }
+
+    function sortCatalog() {
+      const mode = document.getElementById('catalog-sort').value;
+      document.querySelectorAll('input[name="sidebar-sort"]').forEach(r => { r.checked = r.value === mode; });
+      const grid = document.getElementById('product-list-grid');
+      const items = Array.from(grid.children);
+      if (mode === 'low') {
+        items.sort((a, b) => Number(a.getAttribute('data-price')) - Number(b.getAttribute('data-price')));
+      } else if (mode === 'high') {
+        items.sort((a, b) => Number(b.getAttribute('data-price')) - Number(a.getAttribute('data-price')));
+      } else if (mode === 'az') {
+        items.sort((a, b) => (a.getAttribute('data-name') || '').localeCompare(b.getAttribute('data-name') || ''));
+      }
+      items.forEach(el => grid.appendChild(el));
+    }
+
+    function toggleWishlist(btn) {
+      const active = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', active ? 'false' : 'true');
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (!active) {
+        btn.classList.add('text-sunshine', 'border-sunshine');
+        btn.classList.remove('text-light-on-surface', 'border-light-outline-variant');
+        if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+      } else {
+        btn.classList.remove('text-sunshine', 'border-sunshine');
+        btn.classList.add('text-light-on-surface', 'border-light-outline-variant');
+        if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+      }
+    }
+  </script>
+
+
+
+</body></html>

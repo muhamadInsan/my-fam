@@ -1,0 +1,57 @@
+services:
+  # PostgreSQL Database Service (PostgreSQL 19)
+  db:
+    image: postgres:19-alpine
+    container_name: myfam-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: myfam
+      POSTGRES_PASSWORD: myfam_secret
+      POSTGRES_DB: myfam_db
+    ports:
+      - "5432:5432"
+    volumes:
+      # In PostgreSQL 18+, data directory is stored under /var/lib/postgresql
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U myfam -d myfam_db"]
+      interval: 3s
+      timeout: 3s
+      retries: 5
+
+  # FastAPI Backend Service (FastAPI 0.165.0)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: myfam-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://myfam:myfam_secret@db:5432/myfam_db
+      - PYTHONUNBUFFERED=1
+      - PRODUCT_UPLOAD_DIR=/app/uploads/products
+    volumes:
+      - product_uploads:/app/uploads/products
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Frontend Web Service (React + Vite + Nginx Alpine)
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: myfam-frontend
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  pgdata:
+  product_uploads:

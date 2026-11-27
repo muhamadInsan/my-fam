@@ -1,0 +1,433 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin CMS — Kelola Produk &amp; Bundling | My Fam</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sunshine': '#FF6B6B',
+        'lemon': '#4ECDC4',
+        'sunshine-container': '#FFEDEB',
+        'on-sunshine-container': '#4A0008',
+        'light-primary': '#006A65',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4ECDC4',
+        'light-on-primary-container': '#003734',
+        'light-secondary': '#292F36',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#4ECDC4',
+        'light-on-secondary-container': '#003734',
+        'light-tertiary': '#AE2F34',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDEB',
+        'light-on-tertiary-container': '#68000F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#292F36',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#D5DAE4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F7FA',
+        'light-surface-container': '#E9EEF4',
+        'light-surface-container-high': '#E0E7EF',
+        'light-surface-container-highest': '#D7E0EA',
+        'light-on-surface': '#292F36',
+        'light-surface-variant': '#D7E5E3',
+        'light-on-surface-variant': '#3D4948',
+        'light-outline': '#54615F',
+        'light-outline-variant': '#BCC9C7',
+        'light-inverse-surface': '#292F36',
+        'light-inverse-on-surface': '#ECF1FA',
+        'light-inverse-primary': '#5DD9D0',
+        'dark-primary': '#6EE9E0',
+        'dark-on-primary': '#003734',
+        'dark-primary-container': '#4ECDC4',
+        'dark-on-primary-container': '#003734',
+        'dark-secondary': '#FFB3B0',
+        'dark-on-secondary': '#68000F',
+        'dark-secondary-container': '#901822',
+        'dark-on-secondary-container': '#FFEDEB',
+        'dark-tertiary': '#FF6B6B',
+        'dark-on-tertiary': '#2D0005',
+        'dark-tertiary-container': '#8C1520',
+        'dark-on-tertiary-container': '#FFEDEB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0E141A',
+        'dark-on-background': '#DDE3EC',
+        'dark-surface': '#0E141A',
+        'dark-surface-dim': '#0E141A',
+        'dark-surface-bright': '#343A41',
+        'dark-surface-container-lowest': '#090F15',
+        'dark-surface-container-low': '#161C23',
+        'dark-surface-container': '#1A2027',
+        'dark-surface-container-high': '#252B31',
+        'dark-surface-container-highest': '#2F353C',
+        'dark-on-surface': '#DDE3EC',
+        'dark-surface-variant': '#3D4948',
+        'dark-on-surface-variant': '#BCC9C7',
+        'dark-outline': '#869391',
+        'dark-outline-variant': '#3D4948',
+        'dark-inverse-surface': '#DDE3EC',
+        'dark-inverse-on-surface': '#292F36',
+        'dark-inverse-primary': '#006A65',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Poppins:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Admin Sidebar -->
+  <aside class="w-full lg:w-[260px] shrink-0 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+    <div class="flex flex-col gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0 rounded-md">
+          <rect width="40" height="40" rx="10" fill="#292F36"></rect>
+          <path d="M9 14.5C9 12.8431 10.3431 11.5 12 11.5H19V28.5H12C10.3431 28.5 9 27.1569 9 25.5V14.5Z" fill="#4ECDC4"></path>
+          <path d="M21 11.5H28C29.6569 11.5 31 12.8431 31 14.5V25.5C31 27.1569 29.6569 28.5 28 28.5H21V11.5Z" fill="#FFFFFF"></path>
+          <path d="M20 24.5C18 22.8 15.5 21.3 15.5 19.3C15.5 18.1 16.4 17.2 17.5 17.2C18.4 17.2 19.3 17.7 20 18.6C20.7 17.7 21.6 17.2 22.5 17.2C23.6 17.2 24.5 18.1 24.5 19.3C24.5 21.3 22 22.8 20 24.5Z" fill="#FF6B6B"></path>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-light-on-surface leading-none" data-design-text-token="title-lg">My Fam</span>
+          <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Panel Admin CMS</span>
+        </div>
+      </div>
+
+      <nav aria-label="Navigasi Admin" class="flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto">
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Ringkasan</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Kelola Produk</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">layers</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Paket Bundling</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">web</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Konten Landing</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Pesanan</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="hidden lg:flex items-center gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+      <div class="w-[36px] h-[36px] rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-label text-label-lg">
+        AD
+      </div>
+      <div class="flex flex-col">
+        <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Sari (Admin)</span>
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Editor Katalog</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- Top Admin Action Bar -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-col">
+        <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Manajemen Katalog &amp; Bundling</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Atur produk buku satuan, paket bundling, harga, stok, dan label usia anak.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <a href="../landing-page/TumbuhBacaLanding.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:border-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Pratinjau Situs</span>
+        </a>
+        <a href="../admin-add-product/TambahProduk.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-lg py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container hover:text-light-on-primary-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah Produk</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- KPI Summary Cards -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Produk Tayang</span>
+          <span class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">102</span>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Paket Bundling</span>
+          <span class="font-headline text-headline-md text-light-secondary tabular-nums" data-design-text-token="headline-md">14</span>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Stok Menipis</span>
+          <span class="font-headline text-headline-md text-light-error tabular-nums" data-design-text-token="headline-md">3</span>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Draf Belum Tayang</span>
+          <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">2</span>
+        </div>
+      </section>
+
+      <!-- Filter & Search Bar -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <button type="button" onclick="filterAdminAge(&#39;all&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Semua</button>
+          <button type="button" onclick="filterAdminAge(&#39;1-3&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">1–3 Tahun</button>
+          <button type="button" onclick="filterAdminAge(&#39;4-6&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">4–6 Tahun</button>
+          <button type="button" onclick="filterAdminAge(&#39;7-9&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">7–9 Tahun</button>
+          <button type="button" onclick="filterAdminAge(&#39;10-12&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">10–12 Tahun</button>
+        </div>
+        <div class="relative w-full md:w-[260px]">
+          <span class="material-symbols-outlined text-[18px] text-light-outline absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+          <input type="search" id="admin-search" oninput="filterAdminRows()" placeholder="Cari SKU atau judul..." class="w-full min-h-[40px] pl-9 pr-3 rounded-full bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-0">
+        </div>
+      </section>
+
+      <!-- Product Management Table -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+              <th class="py-gutter-sm px-gutter-md font-label text-label-sm text-light-on-surface-variant">Produk</th>
+              <th class="py-gutter-sm px-gutter-md font-label text-label-sm text-light-on-surface-variant">Usia</th>
+              <th class="py-gutter-sm px-gutter-md font-label text-label-sm text-light-on-surface-variant">Format</th>
+              <th class="py-gutter-sm px-gutter-md font-label text-label-sm text-light-on-surface-variant">Harga</th>
+              <th class="py-gutter-sm px-gutter-md font-label text-label-sm text-light-on-surface-variant">Stok</th>
+              <th class="py-gutter-sm px-gutter-md font-label text-label-sm text-light-on-surface-variant">Status</th>
+              <th class="py-gutter-sm px-gutter-md font-label text-label-sm text-light-on-surface-variant text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant">
+            <tr class="admin-row" data-age="1-3" data-name="hewan nusantara tb-001">
+              <td class="py-gutter-md px-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <img referrerpolicy="no-referrer" src="https://lh3.googleusercontent.com/aida/ALJJyrDEhe5WX5S8VryvvRX1Q_0RyOrHIalePNuyNEI700UbrWf8FEvgpviTqH-2D88hs19wscV6bfPCyAbrNHPGjiuHmQC_2iWGixhGxZX27PDEiu1vWx9zSSwmDLb5DIVawmpSYuW29oKs9N6e3AOxjBGUzW_AoYOEudhgJet31RRGOSNCv1U6xJMWSYwzfAUXKVP5qc89vrfDyY3hrrLby45iLxtYySlspE-KCtMyH7n2foe-QyuQpNWemNUEo8Okrw" alt="Hewan Nusantara" class="w-[44px] h-[44px] object-cover rounded-sm shrink-0">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-light-on-surface">Hewan Nusantara</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant">SKU: TB-001 · Satuan</span>
+                  </div>
+                </div>
+              </td>
+              <td class="py-gutter-md px-gutter-md font-label text-label-sm">1–3 Tahun</td>
+              <td class="py-gutter-md px-gutter-md font-body text-body-md">Board Book</td>
+              <td class="py-gutter-md px-gutter-md font-title text-title-md tabular-nums">Rp 125.000</td>
+              <td class="py-gutter-md px-gutter-md font-body text-body-md tabular-nums">48</td>
+              <td class="py-gutter-md px-gutter-md">
+                <span class="font-label text-label-sm bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-gutter-xs rounded-full">Tayang</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <button type="button" onclick="openAddModal()" class="font-label text-label-sm text-light-primary hover:underline mr-gutter-sm">Ubah</button>
+                <button type="button" class="font-label text-label-sm text-light-on-surface-variant hover:underline">Arsipkan</button>
+              </td>
+            </tr>
+
+            <tr class="admin-row" data-age="4-6" data-name="pintar tulis hapus tb-014">
+              <td class="py-gutter-md px-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <img referrerpolicy="no-referrer" src="https://lh3.googleusercontent.com/aida/ALJJyrA8o0RuazXj_Vjm6_g1oek32d8ldNpi491QKlyNyFpY9Tub00dQaj9JOpGyvlTzG6szTLXVWwGN8SouNbjKaZfXXSQr6zEUat-eqvOPltWDioVtMl-vfhwR5nC5xKJKCaV1FiIFCGQ7TxB4xncilxNlcduxr8HFVBs9tNz4hsdwohN6EDwqkxweVu352xN-sw9iXPb8bPW6onz-wKrLNgkttMWo8M-r7247IJnDwl1IdC5KE_10cZbaiknBz8h6YpUw" alt="Pintar Tulis-Hapus" class="w-[44px] h-[44px] object-cover rounded-sm shrink-0">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-light-on-surface">Pintar Tulis-Hapus</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant">SKU: TB-014 · Satuan</span>
+                  </div>
+                </div>
+              </td>
+              <td class="py-gutter-md px-gutter-md font-label text-label-sm">4–6 Tahun</td>
+              <td class="py-gutter-md px-gutter-md font-body text-body-md">Wipe-Clean</td>
+              <td class="py-gutter-md px-gutter-md font-title text-title-md tabular-nums">Rp 145.000</td>
+              <td class="py-gutter-md px-gutter-md font-body text-body-md tabular-nums">31</td>
+              <td class="py-gutter-md px-gutter-md">
+                <span class="font-label text-label-sm bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-gutter-xs rounded-full">Tayang</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <button type="button" onclick="openAddModal()" class="font-label text-label-sm text-light-primary hover:underline mr-gutter-sm">Ubah</button>
+                <button type="button" class="font-label text-label-sm text-light-on-surface-variant hover:underline">Arsipkan</button>
+              </td>
+            </tr>
+
+            <tr class="admin-row" data-age="1-3" data-name="paket tumbuh cerdas bdl-002">
+              <td class="py-gutter-md px-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <img referrerpolicy="no-referrer" src="https://lh3.googleusercontent.com/aida/ALJJyrB8rsTDNIPnBash1VQhmrJae_JC45AgIkg3107vJJarqk6kF7Ck9Io9-4qy7DP0sI7BmrsCn92y5hPj8ACSDjfYqvlLyumeHTL4mxDkglaAZF0SnSHNsbLbR4CrFsJbcWU-cNRg_cwRmSjSavjjkuZRNySXAqdUTGHcmb9aH2_QHFU9FWSAWvUt68yZTFxPYk6oK_yLGhAbFSEV9KtrRsAKVX4dryWaQ1nyunGQdhJCdGYf-VP4cZsj3Or1K-KQ0g" alt="Paket Tumbuh Cerdas" class="w-[44px] h-[44px] object-cover rounded-sm shrink-0">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-light-on-surface">Paket Tumbuh Cerdas</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant">SKU: BDL-002 · Bundling</span>
+                  </div>
+                </div>
+              </td>
+              <td class="py-gutter-md px-gutter-md font-label text-label-sm">1–6 Tahun</td>
+              <td class="py-gutter-md px-gutter-md font-body text-body-md">4 Buku + Bonus</td>
+              <td class="py-gutter-md px-gutter-md font-title text-title-md tabular-nums">Rp 445.000</td>
+              <td class="py-gutter-md px-gutter-md font-body text-body-md text-light-error tabular-nums">5</td>
+              <td class="py-gutter-md px-gutter-md">
+                <span class="font-label text-label-sm bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-gutter-xs rounded-full">Tayang</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <button type="button" onclick="openAddModal()" class="font-label text-label-sm text-light-primary hover:underline mr-gutter-sm">Ubah</button>
+                <button type="button" class="font-label text-label-sm text-light-on-surface-variant hover:underline">Arsipkan</button>
+              </td>
+            </tr>
+
+            <tr class="admin-row" data-age="7-9" data-name="bumi antariksa tb-028">
+              <td class="py-gutter-md px-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <img referrerpolicy="no-referrer" src="https://lh3.googleusercontent.com/aida/ALJJyrA1Er_kCw4XWd-YG2WiEeefCSsB7fkroYtVrJRDOsGTUn8yLaUgAr1QA_zbFxeuF5mtveVJLJMJhoU19Owc9eZsBGIQAHj978I71KIO6gwh2LyFgrVCy8URUR9NMDepXGLFAiMA1dHtfwbTK3Aam1msdFsOlw6mhSvLC5WPZWxsihZi-mBfUb3MV60vZwOnQx9n-lOfJA6uuWqgtzMzIBV7rvmtKufcVOkMiBhmnL0H4ShSacuyhTWySqMi" alt="Bumi &amp; Antariksa" class="w-[44px] h-[44px] object-cover rounded-sm shrink-0">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-light-on-surface">Bumi &amp; Antariksa</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant">SKU: TB-028 · Satuan</span>
+                  </div>
+                </div>
+              </td>
+              <td class="py-gutter-md px-gutter-md font-label text-label-sm">7–9 Tahun</td>
+              <td class="py-gutter-md px-gutter-md font-body text-body-md">Komik Sains</td>
+              <td class="py-gutter-md px-gutter-md font-title text-title-md tabular-nums">Rp 138.000</td>
+              <td class="py-gutter-md px-gutter-md font-body text-body-md tabular-nums">22</td>
+              <td class="py-gutter-md px-gutter-md">
+                <span class="font-label text-label-sm bg-sunshine-container text-on-sunshine-container px-gutter-sm py-gutter-xs rounded-full">Draf</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <button type="button" onclick="openAddModal()" class="font-label text-label-sm text-light-primary hover:underline mr-gutter-sm">Ubah</button>
+                <button type="button" class="font-label text-label-sm text-light-on-surface-variant hover:underline">Arsipkan</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Add / Edit Product Modal -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl max-w-lg w-full p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <h2 id="admin-modal-title" class="font-headline text-headline-md text-light-on-surface">Tambah / Ubah Produk</h2>
+        <button type="button" onclick="closeAddModal()" aria-label="Tutup form" class="w-[36px] h-[36px] rounded-full bg-light-surface-container-low flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form class="flex flex-col gap-gutter-sm" onsubmit="event.preventDefault(); closeAddModal();">
+        <div class="flex flex-col gap-gutter-xs">
+          <label class="font-label text-label-sm text-light-on-surface">Judul Buku atau Paket Bundling</label>
+          <input type="text" placeholder="Contoh: Pertama Mengenal Hewan Nusantara" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary focus:ring-0">
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label class="font-label text-label-sm text-light-on-surface">Rentang Usia</label>
+            <select class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary focus:ring-0">
+              <option>1–3 Tahun</option>
+              <option>4–6 Tahun</option>
+              <option>7–9 Tahun</option>
+              <option>10–12 Tahun</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label class="font-label text-label-sm text-light-on-surface">Harga (Rp)</label>
+            <input type="number" placeholder="125000" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary focus:ring-0">
+          </div>
+        </div>
+        <div class="flex justify-end gap-gutter-sm pt-gutter-sm">
+          <button type="button" onclick="closeAddModal()" class="min-h-[44px] px-gutter-lg rounded-full border border-light-outline-variant font-label text-label-lg">Batal</button>
+          <button type="submit" class="min-h-[44px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">Simpan Draf</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function openAddModal() {
+      document.getElementById('admin-modal').classList.remove('hidden');
+    }
+    function closeAddModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+    }
+    function filterAdminRows() {
+      const q = (document.getElementById('admin-search').value || '').toLowerCase();
+      document.querySelectorAll('.admin-row').forEach(r => {
+        const name = r.getAttribute('data-name') || '';
+        r.classList.toggle('hidden', q && !name.includes(q));
+      });
+    }
+    function filterAdminAge(age) {
+      document.querySelectorAll('.admin-row').forEach(r => {
+        r.classList.toggle('hidden', age !== 'all' && r.getAttribute('data-age') !== age);
+      });
+    }
+  </script>
+
+
+
+</body></html>
