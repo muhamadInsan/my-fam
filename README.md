@@ -100,6 +100,13 @@ Untuk mempertahankan sesi setelah backend dimulai ulang, atur `MYFAM_TOKEN_SECRE
 
 ## 🚀 Panduan Menjalankan dengan Docker
 
+### 0. Siapkan Environment
+Salin `.env.example` menjadi `.env`, lalu ganti semua nilai contoh dengan nilai milik Anda. Gunakan karakter URL-safe (huruf, angka, tanda hubung, atau garis bawah) untuk `POSTGRES_PASSWORD`. Untuk database yang sudah ada, `POSTGRES_PASSWORD` harus cocok dengan password role PostgreSQL saat ini; mengubah variabel ini saja tidak mengubah password di volume database. `MYFAM_ADMIN_PASSWORD` harus minimal 8 karakter dan hanya digunakan saat membuat admin awal pada database yang belum memiliki pengguna. Isi `MYFAM_TOKEN_SECRET` dengan nilai acak minimal 32 karakter agar sesi tetap berlaku setelah backend dimulai ulang. File `.env` diabaikan oleh Git.
+
+```bash
+cp .env.example .env
+```
+
 ### 1. Jalankan Seluruh Layanan Sekaligus
 Pastikan Docker Desktop aktif di komputer Anda:
 ```bash

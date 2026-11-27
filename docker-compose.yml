@@ -6,7 +6,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: myfam
-      POSTGRES_PASSWORD: myfam_secret
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
       POSTGRES_DB: myfam_db
     ports:
       - "5432:5432"
@@ -29,9 +29,11 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=postgresql://myfam:myfam_secret@db:5432/myfam_db
-      - PYTHONUNBUFFERED=1
-      - PRODUCT_UPLOAD_DIR=/app/uploads/products
+      DATABASE_URL: postgresql://myfam:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/myfam_db
+      MYFAM_ADMIN_PASSWORD: ${MYFAM_ADMIN_PASSWORD:-}
+      MYFAM_TOKEN_SECRET: ${MYFAM_TOKEN_SECRET:-}
+      PYTHONUNBUFFERED: "1"
+      PRODUCT_UPLOAD_DIR: /app/uploads/products
     volumes:
       - product_uploads:/app/uploads/products
     depends_on:

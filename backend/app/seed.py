@@ -1,11 +1,8 @@
 import json
-import hashlib
 from sqlalchemy.orm import Session
+from .config import settings
 from .models import Product, Voucher, User, Testimonial, FAQ, SiteSetting
-
-def hash_password(password: str) -> str:
-    salt = "myfam_secure_salt_2026"
-    return hashlib.sha256((password + salt).encode('utf-8')).hexdigest()
+from .passwords import hash_password
 
 DUMMY_PRODUCTS = [
     {
@@ -344,11 +341,16 @@ def seed_database(db: Session):
 
     # Seed Default User (Bunda Sarah)
     if db.query(User).count() == 0:
+        if not settings.MYFAM_ADMIN_PASSWORD or len(settings.MYFAM_ADMIN_PASSWORD) < 8:
+            raise RuntimeError(
+                "MYFAM_ADMIN_PASSWORD must be set to at least 8 characters "
+                "to create the initial admin account."
+            )
         sarah = User(
             name="Bunda Sarah Andini",
             phone="081298765432",
             email="bunda.sarah@example.com",
-            password_hash=hash_password("Rahasia123!"),
+            password_hash=hash_password(settings.MYFAM_ADMIN_PASSWORD),
             child_ages_json=json.dumps(["1-3", "4-6"]),
             role="admin"
         )
