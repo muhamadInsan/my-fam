@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
 import { formatRupiah } from '../data/products';
 import { toast } from 'sonner';
+import { fetchOrderPaymentStatusAPI, fetchPaymentConfigAPI } from '../api/client';
+import { loadMidtransSnap } from '../utils/midtransSnap';
 
 export default function KeranjangCheckoutPage() {
   const {
@@ -19,27 +22,101 @@ export default function KeranjangCheckoutPage() {
     removePromoCode,
     grandTotal,
     submitOrder,
-    lastCreatedOrder
+    lastCreatedOrder,
+    clearCart
   } = useCart();
-
+  const { token, user, authReady, isAuthenticated } = useAuth();
+  const location = useLocation();
   const navigate = useNavigate();
+  const checkoutDraft = location.state?.checkoutDraft;
 
   const [inputCode, setInputCode] = useState('');
-  const [shippingDestination, setShippingDestination] = useState('jawa');
-  const [courier, setCourier] = useState('jne');
-  const [paymentMethod, setPaymentMethod] = useState('qris');
+  const [shippingDestination, setShippingDestination] = useState(checkoutDraft?.shippingDestination || 'jawa');
+  const [courier, setCourier] = useState(checkoutDraft?.courier || 'jne');
+  const [paymentMethod, setPaymentMethod] = useState(checkoutDraft?.paymentMethod || 'qris');
   const [checkoutSuccess, setCheckoutSuccess] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [paymentStatus, setPaymentStatus] = useState('pending');
+  const [paymentMessage, setPaymentMessage] = useState('');
+  const [paymentConfig, setPaymentConfig] = useState(null);
+  const [snapReady, setSnapReady] = useState(false);
+  const [paymentConfigError, setPaymentConfigError] = useState('');
+  const [snapLoadError, setSnapLoadError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    let configLoaded = false;
+    fetchPaymentConfigAPI()
+      .then(config => {
+        configLoaded = true;
+        if (active) setPaymentConfig(config);
+        return loadMidtransSnap(config.client_key, config.is_production);
+      })
+      .then(() => {
+        if (active) setSnapReady(true);
+      })
+      .catch(error => {
+        if (active) {
+          if (!configLoaded) setPaymentConfigError(error.message);
+          else setSnapLoadError(error.message);
+        }
+      });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    if (!checkoutSuccess || !lastCreatedOrder?.order_number) return undefined;
+    let active = true;
+    let timer;
+    const checkStatus = async () => {
+      try {
+        const status = await fetchOrderPaymentStatusAPI(lastCreatedOrder.order_number, token);
+        if (!active) return;
+        setPaymentStatus(status.payment_status);
+        if (status.payment_status === 'paid') {
+          setPaymentMessage('Pembayaran telah dikonfirmasi.');
+          clearCart();
+          return;
+        }
+        if (status.payment_status === 'expired') {
+          setPaymentMessage('Batas waktu pembayaran telah berakhir. Silakan buat pesanan baru.');
+          return;
+        }
+        if (status.payment_status === 'failed') {
+          setPaymentMessage('Pembayaran gagal. Silakan coba buat pesanan baru.');
+          return;
+        }
+      } catch (error) {
+        if (active) setPaymentMessage('Status pembayaran belum dapat diperiksa. Mencoba kembali...');
+      }
+      if (active) timer = window.setTimeout(checkStatus, 4000);
+    };
+    checkStatus();
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [checkoutSuccess, lastCreatedOrder?.order_number, token]);
 
   // Form fields
-  const [formData, setFormData] = useState({
-    name: 'Bunda Sarah Andini',
-    phone: '081298765432',
-    address: 'Jl. Melati Indah No. 42, RT 03/RW 05, Cilandak Barat',
-    city: 'Jakarta Selatan',
-    postalCode: '12430',
-    notes: 'Mohon kemas dengan bubble wrap tebal untuk hadiah.'
+  const [formData, setFormData] = useState(checkoutDraft?.formData || {
+    name: '',
+    phone: '',
+    address: '',
+    city: '',
+    postalCode: '',
+    notes: ''
   });
+
+  useEffect(() => {
+    if (user) {
+      setFormData(prev => ({
+        ...prev,
+        name: user.name || prev.name,
+        phone: user.phone || prev.phone,
+      }));
+    }
+  }, [user]);
 
   const handleShippingChange = (dest) => {
     setShippingDestination(dest);
@@ -60,9 +137,33 @@ export default function KeranjangCheckoutPage() {
 
   const handleCheckoutSubmit = async (e) => {
     e.preventDefault();
+    if (!authReady) {
+      toast.info('Sedang memeriksa sesi akun. Silakan coba kembali sebentar lagi.');
+      return;
+    }
+    if (!isAuthenticated) {
+      navigate('/masuk', {
+        state: {
+          from: {
+            pathname: location.pathname,
+            search: location.search,
+            state: {
+              checkoutDraft: {
+                formData,
+                shippingDestination,
+                courier,
+                paymentMethod,
+              },
+            },
+          },
+        },
+      });
+      return;
+    }
+
     setSubmitting(true);
     try {
-      await submitOrder({
+      const order = await submitOrder({
         customer_name: formData.name,
         customer_phone: formData.phone,
         customer_address: formData.address,
@@ -71,15 +172,35 @@ export default function KeranjangCheckoutPage() {
         notes: formData.notes,
         shipping_destination: shippingDestination,
         courier: courier,
-        payment_method: paymentMethod
-      });
+        payment_method: paymentMethod === 'va' ? 'virtual_account' : paymentMethod
+      }, token);
       setCheckoutSuccess(true);
+      setPaymentStatus(order.payment_status);
+      setPaymentMessage('Menunggu pembayaran melalui Midtrans Snap.');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      try {
+        await openSnapPayment(order);
+      } catch (error) {
+        setPaymentMessage(`Pesanan dibuat, tetapi jendela pembayaran gagal dibuka: ${error.message}`);
+      }
     } catch (err) {
       toast.error(`Gagal memproses pesanan: ${err.message}`);
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const openSnapPayment = async (order = lastCreatedOrder) => {
+    if (!order?.snap_token || !paymentConfig) {
+      throw new Error('Sesi pembayaran tidak tersedia.');
+    }
+    const snap = window.snap || await loadMidtransSnap(paymentConfig.client_key, paymentConfig.is_production);
+    snap.pay(order.snap_token, {
+      onSuccess: () => setPaymentMessage('Pembayaran diterima, menunggu konfirmasi dari penyedia pembayaran.'),
+      onPending: () => setPaymentMessage('Pembayaran belum selesai. Ikuti instruksi yang tampil di Midtrans.'),
+      onError: () => setPaymentMessage('Midtrans melaporkan pembayaran gagal.'),
+      onClose: () => setPaymentMessage('Jendela pembayaran ditutup. Pesanan tetap menunggu pembayaran.')
+    });
   };
 
   return (
@@ -114,14 +235,32 @@ export default function KeranjangCheckoutPage() {
             <span className="material-symbols-outlined text-4xl text-light-primary">verified</span>
             <div>
               <h2 className="font-title text-title-lg font-bold text-light-on-surface">
-                Pesanan Berhasil Dibuat! #{lastCreatedOrder?.order_number || 'MYFAM-8924'}
+                {paymentStatus === 'paid' ? 'Pembayaran Berhasil' : 'Pesanan Menunggu Pembayaran'} #{lastCreatedOrder?.order_number}
               </h2>
               <p className="font-body text-body-md text-light-on-surface-variant mt-0.5">
-                Instruksi pembayaran QRIS / Virtual Account telah dikirim via WhatsApp ke <strong>{formData.phone}</strong>.
+                {paymentMessage || 'Memeriksa status pembayaran...'} Total pesanan: <strong>{formatRupiah(lastCreatedOrder?.grand_total || 0)}</strong>.
               </p>
             </div>
           </div>
           <div className="flex items-center gap-2">
+            {paymentStatus === 'pending' && (
+              <button
+                type="button"
+                onClick={() => openSnapPayment().catch(error => setPaymentMessage(error.message))}
+                className="px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container hover:text-light-on-primary-container transition-colors"
+              >
+                Lanjutkan Pembayaran
+              </button>
+            )}
+            {(paymentStatus === 'expired' || paymentStatus === 'failed') && cartItems.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setCheckoutSuccess(false)}
+                className="px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md"
+              >
+                Kembali ke Checkout
+              </button>
+            )}
             <Link
               to="/akun"
               className="px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container hover:text-light-on-primary-container transition-colors"
@@ -132,7 +271,7 @@ export default function KeranjangCheckoutPage() {
         </div>
       )}
 
-      {cartItems.length === 0 && !checkoutSuccess ? (
+      {checkoutSuccess ? null : cartItems.length === 0 ? (
         <div className="text-center py-20 bg-light-surface-container-low rounded-2xl border border-dashed border-light-outline-variant">
           <span className="material-symbols-outlined text-6xl text-light-on-surface-variant mb-2">shopping_basket</span>
           <h3 className="font-headline text-headline-md text-light-on-surface">Keranjang Belanja Masih Kosong</h3>
@@ -234,6 +373,8 @@ export default function KeranjangCheckoutPage() {
                   <input
                     type="text"
                     required
+                    minLength={2}
+                    maxLength={120}
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="w-full min-h-[44px] px-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low font-body text-body-md focus:border-light-primary focus:outline-none"
@@ -244,6 +385,8 @@ export default function KeranjangCheckoutPage() {
                   <input
                     type="tel"
                     required
+                    minLength={8}
+                    maxLength={24}
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     className="w-full min-h-[44px] px-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low font-body text-body-md focus:border-light-primary focus:outline-none"
@@ -256,6 +399,8 @@ export default function KeranjangCheckoutPage() {
                 <textarea
                   required
                   rows="2"
+                  minLength={5}
+                  maxLength={500}
                   value={formData.address}
                   onChange={(e) => setFormData({ ...formData, address: e.target.value })}
                   className="w-full p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low font-body text-body-md focus:border-light-primary focus:outline-none"
@@ -268,6 +413,8 @@ export default function KeranjangCheckoutPage() {
                   <input
                     type="text"
                     required
+                    minLength={2}
+                    maxLength={120}
                     value={formData.city}
                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                     className="w-full min-h-[44px] px-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low font-body text-body-md focus:border-light-primary focus:outline-none"
@@ -350,16 +497,42 @@ export default function KeranjangCheckoutPage() {
                     </button>
                   ))}
                 </div>
+                {snapReady && paymentConfig && (
+                  <p className="mt-2 text-xs text-light-on-surface-variant" role="status">
+                    Lingkungan pembayaran: {paymentConfig.is_production ? 'Produksi Midtrans' : 'Sandbox Midtrans'}
+                  </p>
+                )}
               </div>
 
               <button
                 type="submit"
-                disabled={submitting}
+                disabled={submitting || !snapReady || !authReady}
                 className="w-full min-h-[50px] rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container hover:text-light-on-primary-container font-label text-label-lg transition-colors mt-2 shadow-sm flex items-center justify-center gap-2"
               >
                 <span className="material-symbols-outlined text-[20px]">lock</span>
-                {submitting ? 'Memproses Pesanan...' : `Bayar Sekarang (${formatRupiah(grandTotal)})`}
+                {submitting
+                  ? 'Memproses Pesanan...'
+                  : !snapReady
+                    ? 'Pembayaran belum tersedia'
+                    : !isAuthenticated
+                      ? `Masuk & Bayar (${formatRupiah(grandTotal)})`
+                      : `Bayar Sekarang (${formatRupiah(grandTotal)})`}
               </button>
+              {!isAuthenticated && authReady && (
+                <p className="text-sm text-light-on-surface-variant text-center">
+                  Anda dapat melihat keranjang tanpa masuk. Login diperlukan untuk melanjutkan pembayaran.
+                </p>
+              )}
+              {paymentConfigError && !checkoutSuccess && (
+                <p className="text-sm text-light-error" role="alert">
+                  Konfigurasi Midtrans belum tersedia. Pastikan MIDTRANS_SERVER_KEY dan MIDTRANS_CLIENT_KEY sudah diatur di backend.
+                </p>
+              )}
+              {snapLoadError && !checkoutSuccess && (
+                <p className="text-sm text-light-error" role="alert">
+                  Skrip Snap gagal dimuat. Periksa koneksi internet atau kebijakan keamanan browser, lalu muat ulang halaman.
+                </p>
+              )}
             </form>
           </div>
 

@@ -1,6 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { toast } from 'sonner';
-import { PRODUCTS } from '../data/products';
 import { validateVoucherAPI, createOrderAPI } from '../api/client';
 
 const CartContext = createContext();
@@ -9,13 +8,15 @@ export const CartProvider = ({ children }) => {
   // Initialize cart with sample item
   const [cartItems, setCartItems] = useState(() => {
     try {
-      const saved = localStorage.getItem('myfam_cart');
-      if (saved) return JSON.parse(saved);
-    } catch (e) {}
-    return [
-      { product: PRODUCTS[0], quantity: 1, unitPrice: 125000 },
-      { product: PRODUCTS[1], quantity: 1, unitPrice: 145000 }
-    ];
+      const saved = sessionStorage.getItem('myfam_cart');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch (error) {
+      console.warn('[Cart] Could not restore the current browser-session cart.', error);
+    }
+    return [];
   });
 
   const [shippingCost, setShippingCost] = useState(0); // 0 = Bebas Ongkir Jawa
@@ -25,8 +26,11 @@ export const CartProvider = ({ children }) => {
 
   useEffect(() => {
     try {
-      localStorage.setItem('myfam_cart', JSON.stringify(cartItems));
-    } catch (e) {}
+      localStorage.removeItem('myfam_cart');
+      sessionStorage.setItem('myfam_cart', JSON.stringify(cartItems));
+    } catch (error) {
+      console.warn('[Cart] Could not save the current browser-session cart.', error);
+    }
   }, [cartItems]);
 
   const showToast = (message, type = 'success') => {
@@ -94,23 +98,19 @@ export const CartProvider = ({ children }) => {
     setPromoCodeApplied('');
   };
 
-  const submitOrder = async (customerData) => {
+  const submitOrder = async (customerData, token) => {
     const orderPayload = {
       ...customerData,
-      subtotal,
-      shipping_cost: shippingCost,
-      discount_amount: discountAmount,
-      grand_total: grandTotal,
+      promo_code: promoCodeApplied || null,
       items: cartItems.map(i => ({
         product_id: i.product.id,
-        title: i.product.title,
-        price: i.unitPrice,
-        quantity: i.quantity,
-        img: i.product.img
+        quantity: i.quantity
       }))
     };
 
-    const orderResult = await createOrderAPI(orderPayload);
+    const orderResult = await createOrderAPI(orderPayload, token);
+    setShippingCost(orderResult.shipping_cost);
+    setDiscountAmount(orderResult.discount_amount);
     setLastCreatedOrder(orderResult);
     return orderResult;
   };

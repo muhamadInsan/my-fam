@@ -8,6 +8,9 @@ class Settings(BaseSettings):
     # Fallback to sqlite if postgres is not available during standalone local runs
     SQLITE_FALLBACK_URL: str = "sqlite:///./myfam_local.db"
     MYFAM_ADMIN_PASSWORD: str | None = None
+    MIDTRANS_SERVER_KEY: str = ""
+    MIDTRANS_CLIENT_KEY: str = ""
+    MIDTRANS_IS_PRODUCTION: bool = False
     CORS_ORIGINS: list = [
         "http://localhost:3000",
         "http://localhost:8080",

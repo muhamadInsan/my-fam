@@ -22,7 +22,13 @@ export default function MasukPage() {
     setLoading(false);
 
     if (res.success) {
-      navigate(location.state?.from?.pathname || '/akun', { replace: true });
+      const returnTo = location.state?.from;
+      navigate(returnTo?.pathname
+        ? { pathname: returnTo.pathname, search: returnTo.search || '' }
+        : '/akun', {
+        replace: true,
+        state: returnTo?.state,
+      });
     } else {
       setErrorMessage(res.error || 'Login gagal. Periksa kembali email/nomor WhatsApp dan kata sandi.');
     }
@@ -120,7 +126,7 @@ export default function MasukPage() {
           {/* Bottom link */}
           <p className="font-body text-body-md text-light-on-surface-variant text-center">
             Belum memiliki akun My Fam?{' '}
-            <Link to="/daftar" className="font-label text-light-primary font-semibold hover:underline">
+            <Link to="/daftar" state={location.state} className="font-label text-light-primary font-semibold hover:underline">
               Daftar Sekarang
             </Link>
           </p>

@@ -22,7 +22,9 @@ import DaftarPage from './pages/DaftarPage';
 import AkunDashboardPage from './pages/AkunDashboardPage';
 import AdminKelolaProdukPage from './pages/AdminKelolaProdukPage';
 import AdminTambahProdukPage from './pages/AdminTambahProdukPage';
+import AdminMasterDataPage from './pages/AdminMasterDataPage';
 import AdminLandingCMSPage from './pages/AdminLandingCMSPage';
+import AdminWhatsAppSettingsPage from './pages/AdminWhatsAppSettingsPage';
 import AdminUsersPage from './pages/AdminUsersPage';
 import AdminProfilePage from './pages/AdminProfilePage';
 
@@ -48,8 +50,10 @@ function AppContent() {
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminKelolaProdukPage />} />
           <Route path="tambah" element={<AdminTambahProdukPage />} />
+          <Route path="master-data" element={<AdminMasterDataPage />} />
           <Route path="edit/:slug" element={<AdminTambahProdukPage />} />
           <Route path="landing" element={<AdminLandingCMSPage />} />
+          <Route path="whatsapp" element={<AdminWhatsAppSettingsPage />} />
           <Route path="users" element={<AdminUsersPage />} />
           <Route path="profil" element={<AdminProfilePage />} />
         </Route>

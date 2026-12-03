@@ -5,6 +5,7 @@ import { deleteProductAPI, fetchAdminProductsAPI, updateProductAPI } from '../ap
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { confirmWithSonner } from '../utils/confirmWithSonner';
+import { getProductTypeLabel } from '../utils/productLabels';
 
 const PAGE_SIZE = 10;
 
@@ -213,6 +214,7 @@ export default function AdminKelolaProdukPage() {
                               <Link to={`/produk/${product.slug}`} className="line-clamp-1 block font-title text-title-sm font-semibold hover:text-light-primary">
                                 {product.title}
                               </Link>
+                              <span className="block font-label text-xs text-light-primary">{getProductTypeLabel(product)}</span>
                               <span className="font-label text-xs text-light-on-surface-variant">{formatLabel}</span>
                             </div>
                           </div>

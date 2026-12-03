@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export default function DaftarPage() {
@@ -13,6 +13,7 @@ export default function DaftarPage() {
   const [errorMessage, setErrorMessage] = useState('');
 
   const { register } = useAuth();
+  const location = useLocation();
   const navigate = useNavigate();
 
   const toggleAge = (age) => {
@@ -46,7 +47,13 @@ export default function DaftarPage() {
     setLoading(false);
 
     if (res.success) {
-      navigate('/akun');
+      const returnTo = location.state?.from;
+      navigate(returnTo?.pathname
+        ? { pathname: returnTo.pathname, search: returnTo.search || '' }
+        : '/akun', {
+        replace: true,
+        state: returnTo?.state,
+      });
     } else {
       setErrorMessage(res.error || 'Pendaftaran gagal. Silakan periksa kembali data Anda.');
     }
@@ -208,7 +215,7 @@ export default function DaftarPage() {
 
           <p className="text-center font-body text-body-sm text-light-on-surface-variant border-t border-light-outline-variant pt-gutter-md">
             Sudah punya akun?{' '}
-            <Link to="/masuk" className="font-label text-light-primary font-semibold hover:underline">
+            <Link to="/masuk" state={location.state} className="font-label text-light-primary font-semibold hover:underline">
               Masuk di sini
             </Link>
           </p>

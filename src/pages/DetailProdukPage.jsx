@@ -4,7 +4,10 @@ import { formatRupiah } from '../data/products';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import BookCard from '../components/BookCard';
-import { fetchProductBySlug, fetchProducts } from '../api/client';
+import { fetchProductBySlug, fetchProducts, fetchSiteSettingsAPI } from '../api/client';
+import { getWhatsAppUrl } from '../utils/whatsapp';
+import { getProductTypeLabel } from '../utils/productLabels';
+import { useSeoMeta } from '../utils/useSeoMeta';
 
 export default function DetailProdukPage() {
   const { slug } = useParams();
@@ -19,19 +22,59 @@ export default function DetailProdukPage() {
   const [purchaseMode, setPurchaseMode] = useState('single');
   const [videoPlaying, setVideoPlaying] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [whatsappPhone, setWhatsappPhone] = useState('');
+
+  const seoDescription = product?.desc || 'Lihat detail buku edukasi anak My Fam.';
+  useSeoMeta({
+    title: product ? `${product.title} | Buku Edukasi Anak My Fam` : 'Detail Produk | My Fam',
+    description: seoDescription.length > 160 ? `${seoDescription.slice(0, 157).trimEnd()}...` : seoDescription,
+    image: product?.img,
+    type: 'product',
+    structuredData: product ? {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: product.title,
+      description: product.desc,
+      image: (product.images?.length ? product.images : [product.img]).filter(Boolean)
+        .map(image => new URL(image, window.location.origin).href),
+      sku: product.id,
+      category: getProductTypeLabel(product),
+      brand: { '@type': 'Brand', name: 'My Fam' },
+      offers: {
+        '@type': 'Offer',
+        url: `${window.location.origin}/produk/${product.slug}`,
+        priceCurrency: 'IDR',
+        price: product.price,
+        availability: product.stock > 0
+          ? 'https://schema.org/InStock'
+          : 'https://schema.org/OutOfStock',
+      },
+      ...((product.reviewCount ?? product.review_count) > 0 ? {
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: product.rating,
+          reviewCount: product.reviewCount ?? product.review_count,
+        },
+      } : {}),
+    } : undefined,
+  });
 
   useEffect(() => {
     let isMounted = true;
     async function load() {
       setLoading(true);
-      const prod = await fetchProductBySlug(slug);
-      const all = await fetchProducts();
+      const [prod, all] = await Promise.all([
+        fetchProductBySlug(slug),
+        fetchProducts(),
+      ]);
       if (isMounted) {
         setProduct(prod);
         setActiveImageIndex(0);
         setRelatedProducts(all.filter(p => p.id !== prod.id).slice(0, 3));
         setLoading(false);
       }
+      const settings = await fetchSiteSettingsAPI();
+      if (isMounted) setWhatsappPhone(settings?.whatsapp_cs || '');
     }
     load();
     return () => { isMounted = false; };
@@ -60,6 +103,10 @@ export default function DetailProdukPage() {
     addToCart(product, quantity);
     navigate('/keranjang');
   };
+  const whatsappUrl = getWhatsAppUrl(
+    whatsappPhone,
+    `Halo Admin, saya ingin bertanya tentang produk "${product.title}".`
+  );
 
   return (
     <main className="flex-1 max-w-[1280px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl">
@@ -185,6 +232,9 @@ export default function DetailProdukPage() {
           {/* Header info */}
           <div>
             <div className="flex items-center gap-2 mb-1">
+              <span className="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-3 py-0.5 rounded-full">
+                {getProductTypeLabel(product)}
+              </span>
               <span className="font-label text-label-sm bg-light-secondary-container text-light-on-secondary-container px-3 py-0.5 rounded-full">
                 {product.ageFullLabel || `Usia ${product.ageGroup} Tahun`}
               </span>
@@ -298,6 +348,17 @@ export default function DetailProdukPage() {
             >
               <span>Beli Sekarang (Langsung Checkout)</span>
             </button>
+            {whatsappUrl && (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full min-h-[48px] rounded-full border border-[#25D366] text-[#128C4A] hover:bg-[#25D366]/10 font-label text-label-lg transition-colors flex items-center justify-center gap-2"
+              >
+                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+                <span>Tanya Admin via WhatsApp</span>
+              </a>
+            )}
           </div>
 
           {/* Benefits bullet list */}

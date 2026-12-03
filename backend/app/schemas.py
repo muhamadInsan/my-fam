@@ -12,6 +12,8 @@ class ProductBase(BaseModel):
     age_group: str
     age_label: Optional[str] = None
     age_full_label: Optional[str] = None
+    product_type: str = "buku-cerita"
+    product_type_label: Optional[str] = None
     format: str
     format_label: Optional[str] = None
     price: int
@@ -41,6 +43,7 @@ class ProductUpdate(BaseModel):
     age_group: Optional[str] = None
     age_label: Optional[str] = None
     age_full_label: Optional[str] = None
+    product_type: Optional[str] = None
     format: Optional[str] = None
     format_label: Optional[str] = None
     price: Optional[int] = None
@@ -71,6 +74,32 @@ class ProductOut(ProductBase):
         from_attributes = True
 
 
+MasterDataCategory = Literal["product_type", "age_group", "format"]
+
+
+class MasterDataOptionCreate(BaseModel):
+    category: MasterDataCategory
+    label: str = Field(min_length=1, max_length=100)
+    value: Optional[str] = Field(default=None, max_length=100)
+
+
+class MasterDataOptionUpdate(BaseModel):
+    label: Optional[str] = Field(default=None, min_length=1, max_length=100)
+    is_active: Optional[bool] = None
+
+
+class MasterDataOptionOut(BaseModel):
+    id: int
+    category: MasterDataCategory
+    value: str
+    label: str
+    sort_order: int
+    is_active: bool
+
+    class Config:
+        from_attributes = True
+
+
 class VoucherOut(BaseModel):
     code: str
     title: str
@@ -88,26 +117,20 @@ class VoucherValidateRequest(BaseModel):
 
 class OrderItem(BaseModel):
     product_id: str
-    title: str
-    price: int
-    quantity: int
-    img: Optional[str] = None
+    quantity: int = Field(ge=1, le=50)
 
 class OrderCreate(BaseModel):
-    customer_name: str
-    customer_phone: str
-    customer_address: str
-    city: str
+    customer_name: str = Field(min_length=2, max_length=120)
+    customer_phone: str = Field(min_length=8, max_length=24)
+    customer_address: str = Field(min_length=5, max_length=500)
+    city: str = Field(min_length=2, max_length=120)
     postal_code: Optional[str] = ""
     notes: Optional[str] = ""
-    shipping_destination: str = "jawa"
-    courier: str = "jne"
-    payment_method: str = "qris"
-    subtotal: int
-    shipping_cost: int = 0
-    discount_amount: int = 0
-    grand_total: int
-    items: List[OrderItem]
+    shipping_destination: Literal["jawa", "luar-jawa"] = "jawa"
+    courier: str = Field(default="jne", max_length=40)
+    payment_method: Literal["qris", "virtual_account", "ewallet"] = "qris"
+    promo_code: Optional[str] = Field(default=None, max_length=40)
+    items: List[OrderItem] = Field(min_length=1, max_length=50)
 
 class OrderOut(BaseModel):
     id: int
@@ -117,10 +140,56 @@ class OrderOut(BaseModel):
     grand_total: int
     status: str
     payment_method: str
+    payment_status: str = "pending"
     created_at: datetime
 
     class Config:
         from_attributes = True
+
+
+class PaymentCheckoutOut(BaseModel):
+    order_number: str
+    subtotal: int
+    shipping_cost: int
+    discount_amount: int
+    grand_total: int
+    status: str
+    payment_status: str
+    payment_method: str
+    snap_token: str
+    redirect_url: str
+    client_key: str
+    is_production: bool
+    payment_expires_at: datetime
+
+
+class OrderPaymentStatusOut(BaseModel):
+    order_number: str
+    grand_total: int
+    status: str
+    payment_status: str
+    payment_method: str
+    payment_type: Optional[str] = None
+    payment_expires_at: Optional[datetime] = None
+
+    class Config:
+        from_attributes = True
+
+
+class UserOrderOut(BaseModel):
+    order_number: str
+    subtotal: int
+    shipping_cost: int
+    discount_amount: int
+    grand_total: int
+    status: str
+    payment_status: str
+    payment_method: str
+    payment_type: Optional[str] = None
+    payment_expires_at: Optional[datetime] = None
+    snap_token: Optional[str] = None
+    items: List[dict]
+    created_at: datetime
 
 
 # Auth Schemas

@@ -143,7 +143,10 @@ export default function AdminLandingCMSPage() {
   const handleSaveSettings = async (e) => {
     e.preventDefault();
     try {
-      const updated = await updateSiteSettingsAPI(settings, token);
+      const settingsData = Object.fromEntries(
+        Object.entries(settings).filter(([key]) => key !== 'whatsapp_cs')
+      );
+      const updated = await updateSiteSettingsAPI(settingsData, token);
       setSettings(updated);
       showToast('Pengaturan Landing Page & Media Sosial berhasil disimpan!');
     } catch (err) {
@@ -328,7 +331,7 @@ export default function AdminLandingCMSPage() {
                 Pengaturan Informasi Situs &amp; Media Sosial
               </h2>
               <p className="font-body text-body-sm text-light-on-surface-variant mt-1">
-                Perubahan kontak WhatsApp akan mengubah tombol telepon mengambang di kanan bawah halaman publik.
+                Nomor WhatsApp customer service diatur melalui submenu Pengaturan WhatsApp.
               </p>
             </div>
 
@@ -345,24 +348,8 @@ export default function AdminLandingCMSPage() {
               />
             </div>
 
-            {/* WhatsApp CS & Operational Hours */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-              <div>
-                <label className="font-label text-label-sm text-light-on-surface block mb-1">
-                  Nomor WhatsApp Customer Service (untuk tombol mengambang)
-                </label>
-                <input
-                  type="tel"
-                  value={settings.whatsapp_cs || ''}
-                  onChange={(e) => setSettings({ ...settings, whatsapp_cs: e.target.value })}
-                  placeholder="0812-3456-7890 atau +62812-3456-7890"
-                  className="w-full min-h-[44px] px-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low font-body text-body-md focus:border-light-primary focus:outline-none"
-                />
-                <p className="mt-1 text-xs text-light-on-surface-variant">
-                  Simpan nomor aktif dengan kode negara agar pelanggan dapat langsung menghubungi melalui WhatsApp.
-                </p>
-              </div>
-
+            {/* Operational Hours */}
+            <div className="max-w-md">
               <div>
                 <label className="font-label text-label-sm text-light-on-surface block mb-1">
                   Jam Operasional Layanan

@@ -6,8 +6,10 @@ const navigationItems = [
   { label: 'Ringkasan', icon: 'dashboard', disabled: true },
   { label: 'Kelola Produk', icon: 'inventory_2', to: '/admin' },
   { label: 'Tambah Produk', icon: 'add_box', to: '/admin/tambah' },
+  { label: 'Master Data', icon: 'list_alt', to: '/admin/master-data' },
   { label: 'Paket Bundling', icon: 'layers', disabled: true },
   { label: 'Konten Landing', icon: 'web', to: '/admin/landing' },
+  { label: 'Pengaturan WhatsApp', icon: 'call', to: '/admin/whatsapp', submenu: true },
   { label: 'Pesanan', icon: 'receipt_long', disabled: true },
   { label: 'Manajemen Pengguna', icon: 'manage_accounts', to: '/admin/users' },
   { label: 'Profil', icon: 'account_circle', to: '/admin/profil' },
@@ -60,6 +62,8 @@ function AdminSidebar() {
                 end={item.to === '/admin'}
                 aria-current={active ? 'page' : undefined}
                 className={`flex shrink-0 items-center gap-gutter-sm rounded-md px-gutter-md py-gutter-sm transition-colors ${
+                  item.submenu ? 'ml-5 lg:ml-7 lg:border-l-2 lg:border-light-outline-variant' : ''
+                } ${
                   active
                     ? 'bg-light-primary text-light-on-primary'
                     : 'text-light-on-surface-variant hover:bg-light-surface-container-low'

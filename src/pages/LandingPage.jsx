@@ -5,6 +5,7 @@ import BookCard from '../components/BookCard';
 import LookInsideModal from '../components/LookInsideModal';
 import { useCart } from '../context/CartContext';
 import { fetchProducts, fetchTestimonialsAPI, fetchFAQsAPI } from '../api/client';
+import { useSeoMeta } from '../utils/useSeoMeta';
 
 export default function LandingPage() {
   const [products, setProducts] = useState([]);
@@ -16,6 +17,20 @@ export default function LandingPage() {
   const [modalProduct, setModalProduct] = useState(null);
   const [faqOpenIndex, setFaqOpenIndex] = useState(0);
   const { addToCart } = useCart();
+
+  useSeoMeta({
+    title: 'Buku Edukasi Anak Usia 1–12 Tahun | My Fam',
+    description: 'Temukan buku edukasi anak berkualitas untuk usia 1–12 tahun. Pilih buku cerita, aktivitas, dan paket belajar yang mendukung tumbuh kembang anak.',
+    image: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=1200&q=80',
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'My Fam',
+      description: 'Buku edukasi anak usia 1–12 tahun untuk menumbuhkan cinta membaca sejak dini.',
+      url: `${window.location.origin}/`,
+      inLanguage: 'id-ID',
+    },
+  });
 
   useEffect(() => {
     let isMounted = true;

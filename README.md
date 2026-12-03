@@ -73,14 +73,22 @@ Tersedia 8 produk buku edukasi anak yang otomatis di-seed ke PostgreSQL saat bac
 | `GET` | `/api/products` | Mengambil katalog produk dengan filter usia, format, harga, kata kunci, dan sort |
 | `GET` | `/api/products/{id_or_slug}` | Detail buku berdasarkan slug atau id |
 | `GET` | `/api/products/admin` | Daftar seluruh produk termasuk draf/nonaktif (khusus admin) |
+| `GET` | `/api/master-data/options` | Daftar pilihan dropdown jenis produk, usia, dan format (khusus admin) |
+| `POST` | `/api/master-data/options` | Menambahkan pilihan master data (khusus admin) |
+| `PUT` | `/api/master-data/options/{id}` | Mengubah label atau status pilihan master data (khusus admin) |
+| `DELETE` | `/api/master-data/options/{id}` | Menghapus pilihan yang belum digunakan produk (khusus admin) |
 | `POST` | `/api/products/admin/images` | Unggah maksimal 5 gambar produk JPEG/PNG/WebP (khusus admin; masing-masing maksimal 5 MB) |
 | `POST` | `/api/products` | Menambahkan buku baru ke inventori (CMS Admin) |
 | `PUT` | `/api/products/{id_or_slug}` | Memperbarui informasi buku |
 | `DELETE`| `/api/products/{id_or_slug}` | Menghapus buku dari database |
 | `GET` | `/api/vouchers` | Daftar voucher promo aktif |
 | `POST` | `/api/vouchers/validate` | Validasi kode voucher terhadap subtotal belanja |
-| `POST` | `/api/orders` | Membuat pesanan baru dan kode transaksi `#MYFAM-XXXXX` |
-| `GET` | `/api/orders` | Riwayat pesanan untuk dashboard pengguna dan CMS Admin |
+| `GET` | `/api/orders/payment-config` | Konfigurasi publik Snap (client key dan mode) |
+| `POST` | `/api/orders` | (Bearer login) Menghitung total dari katalog server, mengaitkan order ke pemilik, dan membuat sesi Snap |
+| `GET` | `/api/orders/mine` | (Bearer login) Daftar transaksi milik akun aktif, termasuk tagihan pending dan token Snap untuk melanjutkan pembayaran |
+| `GET` | `/api/orders/{order_number}/payment-status` | (Bearer login) Status transaksi milik user/admin |
+| `POST` | `/api/orders/midtrans/notification` | Webhook Midtrans dengan verifikasi signature dan nominal |
+| `GET` | `/api/orders` | Riwayat terbaru seluruh pesanan (khusus admin) |
 | `POST` | `/api/auth/login` | Masuk menggunakan nomor/email dan kata sandi |
 | `GET` | `/api/auth/admin/users` | Daftar akun pengguna (khusus admin) |
 | `POST` | `/api/auth/admin/users` | Membuat akun dengan role `user` atau `admin` (khusus admin) |
@@ -90,11 +98,17 @@ Dokumentasi interaktif OpenAPI Swagger dapat diakses di: **`http://localhost:800
 
 Manajemen akun tersedia di **`http://localhost:8080/admin/users`** setelah masuk dengan akun admin. Akun dapat dibuat, diubah rolenya, diaktifkan/dinonaktifkan, dan direset kata sandinya. Admin aktif terakhir dan akun admin yang sedang digunakan tidak dapat dinonaktifkan atau diturunkan rolenya.
 
-Produk dapat dikelola di **`http://localhost:8080/admin`** setelah masuk sebagai admin. Daftar produk menyediakan pencarian, filter usia, pagination, edit, pengaktifan/nonaktifkan cepat, dan hapus dengan konfirmasi Sonner. Form produk mendukung hingga 5 URL gambar dan unggahan JPEG/PNG/WebP dari perangkat; setiap file maksimal 5 MB dan gambar di atas 3 MB dikompres otomatis. Gambar default digunakan jika gambar tidak disediakan. Unggahan disimpan di volume Docker `product_uploads`. Profil admin dapat diubah melalui menu **Profil** di sidebar.
+Produk dapat dikelola di **`http://localhost:8080/admin`** setelah masuk sebagai admin. Daftar produk menyediakan pencarian, filter usia, pagination, edit, pengaktifan/nonaktifkan cepat, dan hapus dengan konfirmasi Sonner. Menu **Master Data** mengelola pilihan jenis produk, target usia, dan format fisik untuk form produk; pilihan yang digunakan produk tidak dapat dihapus, tetapi dapat dinonaktifkan. Form produk mendukung hingga 5 URL gambar dan unggahan JPEG/PNG/WebP dari perangkat; setiap file maksimal 5 MB dan gambar di atas 3 MB dikompres otomatis. Gambar default digunakan jika gambar tidak disediakan. Unggahan disimpan di volume Docker `product_uploads`. Profil admin dapat diubah melalui menu **Profil** di sidebar.
 
-Nomor untuk tombol WhatsApp mengambang di kanan bawah halaman publik dapat diubah admin melalui **CMS Landing → Media Sosial & Kontak → Nomor WhatsApp Customer Service**, lalu simpan perubahan.
+Landing page menyediakan metadata dasar Open Graph dan structured data `WebSite`; halaman detail produk memperbarui title, description, canonical URL, Open Graph, dan structured data `Product` berdasarkan produk yang dibuka. `public/robots.txt` mengizinkan crawling halaman publik dan mengecualikan rute admin.
+
+Nomor untuk tombol WhatsApp mengambang dan tombol tanya admin di detail produk dapat diubah admin melalui submenu **Pengaturan WhatsApp**.
+
+Keranjang dapat dibuka dan digunakan tanpa masuk; isi keranjang tamu disimpan di sesi tab browser dan tidak dipertahankan setelah sesi berakhir. Login atau pendaftaran baru diperlukan saat melanjutkan pembayaran. Setelah berhasil, pengguna kembali ke checkout dengan isian yang sudah dimasukkan. Pesanan muncul di dashboard akun pada tab **Pesanan Saya**, dipisahkan antara tagihan yang menunggu pembayaran dan riwayat transaksi. Pengguna dapat melanjutkan Snap dari daftar tagihan; status pembayaran diperbarui berdasarkan backend/webhook Midtrans.
 
 Untuk mempertahankan sesi setelah backend dimulai ulang, atur `MYFAM_TOKEN_SECRET` ke nilai rahasia acak minimal 32 karakter di environment deployment. Jika tidak diatur, backend membuat secret sementara dan pengguna perlu masuk kembali setelah backend restart.
+
+Checkout menggunakan Midtrans Snap. Isi `MIDTRANS_SERVER_KEY` dan `MIDTRANS_CLIENT_KEY` pada `.env` dengan kredensial sandbox saat pengujian; `MIDTRANS_IS_PRODUCTION=false` secara default. Server key hanya digunakan backend dan tidak pernah dikirim ke browser. Atur URL notifikasi Midtrans ke `https://<domain-api>/api/orders/midtrans/notification` agar status pesanan diperbarui setelah pembayaran. Untuk pengujian lokal, endpoint webhook harus dapat dijangkau dari Midtrans melalui URL publik sementara. Total, harga produk, ongkir, dan voucher dihitung ulang di backend; status sukses dari browser saja tidak menandai pesanan sudah dibayar.
 
 ---
 

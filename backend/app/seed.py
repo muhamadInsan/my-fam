@@ -1,7 +1,7 @@
 import json
 from sqlalchemy.orm import Session
 from .config import settings
-from .models import Product, Voucher, User, Testimonial, FAQ, SiteSetting
+from .models import MasterDataOption, Product, Voucher, User, Testimonial, FAQ, SiteSetting
 from .passwords import hash_password
 
 DUMMY_PRODUCTS = [
@@ -298,11 +298,63 @@ DUMMY_FAQS = [
     }
 ]
 
+def seed_master_data(db: Session):
+    defaults = {
+        "product_type": [
+            ("buku-cerita", "Buku Cerita"),
+            ("buku-aktivitas", "Buku Aktivitas"),
+            ("buku-pengetahuan", "Buku Pengetahuan"),
+            ("paket-bundling", "Paket Bundling"),
+        ],
+        "age_group": [
+            ("1-3", "Usia 1–3 Tahun (Balita)"),
+            ("4-6", "Usia 4–6 Tahun (Prasekolah/TK)"),
+            ("7-9", "Usia 7–9 Tahun (SD Awal)"),
+            ("10-12", "Usia 10–12 Tahun (Praremaja)"),
+        ],
+        "format": [
+            ("board", "Board Book Tebal"),
+            ("wipe", "Wipe-Clean (Tulis-Hapus)"),
+            ("komik", "Komik Sains"),
+            ("ensiklopedia", "Ensiklopedia / Hardcover"),
+            ("bundling", "Paket Bundling"),
+        ],
+    }
+    for category, options in defaults.items():
+        for sort_order, (value, label) in enumerate(options):
+            exists = db.query(MasterDataOption).filter(
+                MasterDataOption.category == category,
+                MasterDataOption.value == value,
+            ).first()
+            if not exists:
+                db.add(MasterDataOption(
+                    category=category,
+                    value=value,
+                    label=label,
+                    sort_order=sort_order,
+                    is_active=True,
+                ))
+    db.commit()
+
+
 def seed_database(db: Session):
+    seed_master_data(db)
+
     # Seed Products
     if db.query(Product).count() == 0:
         print("[Database] Seeding initial products...")
         for p in DUMMY_PRODUCTS:
+            product_type = p.get(
+                "product_type",
+                "paket-bundling" if p["format"] == "bundling"
+                else "buku-aktivitas" if p["format"] == "wipe"
+                else "buku-pengetahuan" if p["format"] in ("komik", "ensiklopedia")
+                else "buku-cerita",
+            )
+            type_option = db.query(MasterDataOption).filter(
+                MasterDataOption.category == "product_type",
+                MasterDataOption.value == product_type,
+            ).first()
             prod = Product(
                 id=p["id"],
                 slug=p["slug"],
@@ -311,6 +363,8 @@ def seed_database(db: Session):
                 age_group=p["age_group"],
                 age_label=p.get("age_label", f"Usia {p['age_group']} Thn"),
                 age_full_label=p.get("age_full_label", f"Usia {p['age_group']} Tahun"),
+                product_type=product_type,
+                product_type_label=type_option.label if type_option else "Buku Edukasi",
                 format=p["format"],
                 format_label=p.get("format_label", "Buku Edukasi"),
                 price=p["price"],

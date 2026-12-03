@@ -1,19 +1,60 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useCallback, useState, useEffect } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { PRODUCTS, VOUCHERS, formatRupiah } from '../data/products';
 import { useWishlist } from '../context/WishlistContext';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import BookCard from '../components/BookCard';
+import {
+  fetchMyOrdersAPI,
+  fetchPaymentConfigAPI,
+} from '../api/client';
+import { loadMidtransSnap } from '../utils/midtransSnap';
 
 export default function AkunDashboardPage() {
-  const [activeTab, setActiveTab] = useState('pesanan'); // 'pesanan', 'profil', 'alamat', 'voucher', 'favorit'
+  const [activeTab, setActiveTab] = useState('pesanan');
   const { wishlist, toggleWishlist } = useWishlist();
   const { addToCart } = useCart();
-  const { user, logout, updateProfile, isAdmin } = useAuth();
+  const { user, token, authReady, isAuthenticated, logout, updateProfile, isAdmin } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [copiedCode, setCopiedCode] = useState(null);
+  const [userOrders, setUserOrders] = useState([]);
+  const [ordersLoading, setOrdersLoading] = useState(true);
+  const [ordersError, setOrdersError] = useState('');
+  const [refreshingOrders, setRefreshingOrders] = useState(false);
+  const [payingOrderNumber, setPayingOrderNumber] = useState('');
+
+  useEffect(() => {
+    if (authReady && !isAuthenticated) {
+      navigate('/masuk', {
+        replace: true,
+        state: { from: { pathname: location.pathname, search: location.search } },
+      });
+    }
+  }, [authReady, isAuthenticated, location.pathname, location.search, navigate]);
+
+  useEffect(() => {
+    if (!token) {
+      setOrdersLoading(false);
+      return undefined;
+    }
+    let active = true;
+    setOrdersLoading(true);
+    setOrdersError('');
+    fetchMyOrdersAPI(token)
+      .then(orders => {
+        if (active) setUserOrders(orders);
+      })
+      .catch(error => {
+        if (active) setOrdersError(error.message || 'Gagal memuat transaksi Anda.');
+      })
+      .finally(() => {
+        if (active) setOrdersLoading(false);
+      });
+    return () => { active = false; };
+  }, [token]);
 
   // Profile Edit State
   const [formData, setFormData] = useState({
@@ -100,6 +141,69 @@ export default function AkunDashboardPage() {
     navigate('/masuk');
   };
 
+  const refreshUserOrders = useCallback(async () => {
+    if (!token) return;
+    setRefreshingOrders(true);
+    setOrdersError('');
+    try {
+      setUserOrders(await fetchMyOrdersAPI(token));
+    } catch (error) {
+      setOrdersError(error.message || 'Gagal memperbarui transaksi.');
+    } finally {
+      setRefreshingOrders(false);
+    }
+  }, [token]);
+
+  const handleResumePayment = async (order) => {
+    if (!order.snap_token) {
+      setOrdersError('Sesi pembayaran untuk pesanan ini tidak tersedia.');
+      return;
+    }
+    setPayingOrderNumber(order.order_number);
+    setOrdersError('');
+    try {
+      const config = await fetchPaymentConfigAPI();
+      const snap = await loadMidtransSnap(config.client_key, config.is_production);
+      const refreshAfterPayment = () => {
+        setPayingOrderNumber('');
+        refreshUserOrders();
+      };
+      snap.pay(order.snap_token, {
+        onSuccess: refreshAfterPayment,
+        onPending: refreshAfterPayment,
+        onError: refreshAfterPayment,
+        onClose: refreshAfterPayment,
+      });
+    } catch (error) {
+      setOrdersError(error.message || 'Gagal membuka pembayaran.');
+      setPayingOrderNumber('');
+    }
+  };
+
+  const pendingOrders = userOrders.filter(order => order.payment_status === 'pending');
+  const historicalOrders = userOrders.filter(order => order.payment_status !== 'pending');
+  const paymentStatusLabels = {
+    pending: 'Menunggu Pembayaran',
+    paid: 'Pembayaran Berhasil',
+    expired: 'Kedaluwarsa',
+    failed: 'Pembayaran Gagal',
+  };
+  const paymentMethodLabels = {
+    qris: 'QRIS',
+    virtual_account: 'Virtual Account',
+    ewallet: 'E-wallet',
+  };
+
+  if (!authReady || !isAuthenticated) {
+    return (
+      <main className="flex-1 flex items-center justify-center py-gutter-xl px-gutter-md" role="status">
+        <p className="font-body text-body-md text-light-on-surface-variant">
+          {authReady ? 'Mengalihkan ke halaman masuk...' : 'Memeriksa sesi akun...'}
+        </p>
+      </main>
+    );
+  }
+
   const ageLabels = {
     '1-3': '1–3 Tahun (Sensori & Board Book)',
     '4-6': '4–6 Tahun (Kognitif & Cerita Nilai)',
@@ -176,7 +280,7 @@ export default function AkunDashboardPage() {
       {/* Tab Navigation */}
       <div className="flex items-center gap-2 border-b border-light-outline-variant pb-gutter-xs mb-gutter-lg overflow-x-auto">
         {[
-          { id: 'pesanan', label: 'Pesanan Saya', icon: 'local_shipping', count: '1 Aktif' },
+          { id: 'pesanan', label: 'Pesanan Saya', icon: 'local_shipping', count: `${pendingOrders.length} Belum Dibayar` },
           { id: 'profil', label: 'Edit Profil & Preferensi', icon: 'manage_accounts', count: 'Pengaturan' },
           { id: 'favorit', label: 'Buku Favorit (Wishlist)', icon: 'favorite', count: `${wishlist.length} Buku` },
           { id: 'voucher', label: 'Voucher Tersimpan', icon: 'confirmation_number', count: `${VOUCHERS.length} Promo` },
@@ -349,46 +453,138 @@ export default function AkunDashboardPage() {
       {/* Tab: Pesanan Saya */}
       {activeTab === 'pesanan' && (
         <section className="flex flex-col gap-gutter-md">
-          <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg shadow-sm">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-md mb-gutter-md">
-              <div>
-                <span className="font-mono text-xs text-light-primary font-bold">#MYFAM-78219</span>
-                <h3 className="font-title text-title-md text-light-on-surface font-semibold">
-                  Paket Tumbuh Cerdas &amp; Hewan Nusantara
-                </h3>
-                <span className="font-body text-xs text-light-on-surface-variant">Diproses pada 20 Nov 2026 · Kurir JNE Reguler</span>
-              </div>
-              <div className="text-right">
-                <span className="inline-flex items-center gap-1 font-label text-xs bg-sunshine-container text-on-sunshine-container px-3 py-1 rounded-full font-semibold">
-                  <span className="material-symbols-outlined text-[14px]">local_shipping</span>
-                  Dalam Pengiriman
-                </span>
-                <span className="block font-headline text-headline-sm text-light-primary font-bold mt-1">
-                  Rp 545.000
-                </span>
-              </div>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 className="font-title text-title-lg text-light-on-surface font-semibold">Transaksi Anda</h2>
+              <p className="font-body text-body-sm text-light-on-surface-variant">
+                Tagihan belum dibayar dan riwayat pembayaran pesanan Anda.
+              </p>
             </div>
-
-            {/* Tracking timeline */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-gutter-md pt-2">
-              <div className="flex items-center gap-2 text-xs font-label text-light-primary font-semibold">
-                <span className="material-symbols-outlined text-[18px]">check_circle</span>
-                1. Pesanan Diterima
-              </div>
-              <div className="flex items-center gap-2 text-xs font-label text-light-primary font-semibold">
-                <span className="material-symbols-outlined text-[18px]">check_circle</span>
-                2. Dikemas Aman
-              </div>
-              <div className="flex items-center gap-2 text-xs font-label text-sunshine font-bold">
-                <span className="material-symbols-outlined text-[18px]">local_shipping</span>
-                3. Dalam Kurir JNE
-              </div>
-              <div className="flex items-center gap-2 text-xs font-label text-light-on-surface-variant/50">
-                <span className="material-symbols-outlined text-[18px]">radio_button_unchecked</span>
-                4. Sampai di Rumah
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={refreshUserOrders}
+              disabled={ordersLoading || refreshingOrders}
+              className="min-h-[40px] px-4 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-high disabled:opacity-60 font-label text-sm inline-flex items-center justify-center gap-2"
+            >
+              <span className="material-symbols-outlined text-[18px]">refresh</span>
+              {refreshingOrders ? 'Memperbarui...' : 'Perbarui status'}
+            </button>
           </div>
+
+          {ordersError && (
+            <div className="p-gutter-md bg-rose-50 border border-rose-300 text-rose-800 rounded-xl text-sm" role="alert">
+              {ordersError}
+            </div>
+          )}
+
+          {ordersLoading ? (
+            <div className="bg-light-surface-container-low rounded-2xl p-gutter-xl text-center font-body text-body-md text-light-on-surface-variant" role="status">
+              Memuat transaksi Anda...
+            </div>
+          ) : userOrders.length === 0 ? (
+            <div className="bg-light-surface-container-low rounded-2xl p-gutter-xl text-center border border-dashed border-light-outline-variant">
+              <span className="material-symbols-outlined text-5xl text-light-on-surface-variant/60">receipt_long</span>
+              <h3 className="font-title text-title-md text-light-on-surface font-semibold mt-2">Belum ada transaksi</h3>
+              <p className="font-body text-body-sm text-light-on-surface-variant mt-1">
+                Pesanan yang Anda buat akan muncul di sini.
+              </p>
+              <Link to="/katalog" className="inline-flex mt-4 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-sm">
+                Mulai Belanja
+              </Link>
+            </div>
+          ) : (
+            <>
+              {pendingOrders.length > 0 && (
+                <div className="flex flex-col gap-gutter-sm">
+                  <h3 className="font-title text-title-md text-light-on-surface font-semibold">
+                    Menunggu Pembayaran ({pendingOrders.length})
+                  </h3>
+                  {pendingOrders.map(order => (
+                    <article key={order.order_number} className="bg-light-surface-container-lowest border border-amber-300 rounded-2xl p-gutter-lg shadow-sm">
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
+                        <div className="min-w-0">
+                          <span className="font-mono text-xs text-light-primary font-bold">#{order.order_number}</span>
+                          <p className="font-body text-xs text-light-on-surface-variant mt-1">
+                            {new Date(order.created_at).toLocaleString('id-ID')} · {paymentMethodLabels[order.payment_method] || order.payment_method}
+                          </p>
+                          <ul className="mt-3 space-y-1">
+                            {order.items.map((item, index) => (
+                              <li key={`${order.order_number}-${item.product_id || item.title}-${index}`} className="font-body text-sm text-light-on-surface">
+                                {item.title} <span className="text-light-on-surface-variant">× {item.quantity}</span>
+                              </li>
+                            ))}
+                          </ul>
+                          {order.payment_expires_at && (
+                            <p className="font-body text-xs text-light-on-surface-variant mt-2">
+                              Batas pembayaran: {new Date(order.payment_expires_at).toLocaleString('id-ID')}
+                            </p>
+                          )}
+                        </div>
+                        <div className="sm:text-right shrink-0">
+                          <span className="inline-flex items-center gap-1 font-label text-xs bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-semibold">
+                            <span className="material-symbols-outlined text-[14px]">schedule</span>
+                            Menunggu Pembayaran
+                          </span>
+                          <span className="block font-headline text-headline-sm text-light-primary font-bold mt-2">
+                            {formatRupiah(order.grand_total)}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => handleResumePayment(order)}
+                            disabled={payingOrderNumber === order.order_number}
+                            className="mt-3 min-h-[40px] px-5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container hover:text-light-on-primary-container disabled:opacity-60 font-label text-sm"
+                          >
+                            {payingOrderNumber === order.order_number ? 'Menyiapkan...' : 'Lanjutkan Pembayaran'}
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+
+              {historicalOrders.length > 0 && (
+                <div className="flex flex-col gap-gutter-sm mt-gutter-md">
+                  <h3 className="font-title text-title-md text-light-on-surface font-semibold">
+                    Riwayat Transaksi ({historicalOrders.length})
+                  </h3>
+                  {historicalOrders.map(order => (
+                    <article key={order.order_number} className="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-lg shadow-sm">
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
+                        <div className="min-w-0">
+                          <span className="font-mono text-xs text-light-primary font-bold">#{order.order_number}</span>
+                          <p className="font-body text-xs text-light-on-surface-variant mt-1">
+                            {new Date(order.created_at).toLocaleString('id-ID')} · {paymentMethodLabels[order.payment_method] || order.payment_method}
+                          </p>
+                          <ul className="mt-3 space-y-1">
+                            {order.items.map((item, index) => (
+                              <li key={`${order.order_number}-${item.product_id || item.title}-${index}`} className="font-body text-sm text-light-on-surface">
+                                {item.title} <span className="text-light-on-surface-variant">× {item.quantity}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div className="sm:text-right shrink-0">
+                          <span className={`inline-flex items-center gap-1 font-label text-xs px-3 py-1 rounded-full font-semibold ${
+                            order.payment_status === 'paid'
+                              ? 'bg-emerald-100 text-emerald-900'
+                              : order.payment_status === 'expired' || order.payment_status === 'failed'
+                                ? 'bg-rose-100 text-rose-900'
+                                : 'bg-light-surface-container-high text-light-on-surface-variant'
+                          }`}>
+                            {paymentStatusLabels[order.payment_status] || order.payment_status}
+                          </span>
+                          <span className="block font-headline text-headline-sm text-light-primary font-bold mt-2">
+                            {formatRupiah(order.grand_total)}
+                          </span>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </>
+          )}
         </section>
       )}
 

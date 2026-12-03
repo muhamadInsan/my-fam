@@ -100,6 +100,43 @@ export function deleteProductAPI(idOrSlug, token) {
   });
 }
 
+async function adminMasterDataRequest(path, token, options = {}) {
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+    ...options.headers,
+  };
+  const res = await fetch(`${API_BASE_URL}${path}`, { ...options, headers });
+  if (res.status === 204) return null;
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.detail || 'Gagal mengelola master data.');
+  return data;
+}
+
+export function fetchMasterDataAPI(token) {
+  return adminMasterDataRequest('/master-data/options', token);
+}
+
+export function createMasterDataOptionAPI(option, token) {
+  return adminMasterDataRequest('/master-data/options', token, {
+    method: 'POST',
+    body: JSON.stringify(option),
+  });
+}
+
+export function updateMasterDataOptionAPI(id, changes, token) {
+  return adminMasterDataRequest(`/master-data/options/${id}`, token, {
+    method: 'PUT',
+    body: JSON.stringify(changes),
+  });
+}
+
+export function deleteMasterDataOptionAPI(id, token) {
+  return adminMasterDataRequest(`/master-data/options/${id}`, token, {
+    method: 'DELETE',
+  });
+}
+
 // --- Vouchers API ---
 export async function fetchVouchersAPI() {
   try {
@@ -133,25 +170,66 @@ export async function validateVoucherAPI(code, subtotal) {
 }
 
 // --- Orders API ---
-export async function createOrderAPI(orderPayload) {
-  try {
-    const res = await fetch(`${API_BASE_URL}/orders`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(orderPayload)
-    });
-    if (!res.ok) throw new Error('Gagal memproses pesanan di backend');
-    return await res.json();
-  } catch (err) {
-    return {
-      id: Math.floor(Math.random() * 1000),
-      order_number: `MYFAM-${Math.floor(10000 + Math.random() * 90000)}`,
-      customer_name: orderPayload.customer_name,
-      grand_total: orderPayload.grand_total,
-      status: 'Sedang Dikemas',
-      created_at: new Date().toISOString()
-    };
+export async function createOrderAPI(orderPayload, token) {
+  const res = await fetch(`${API_BASE_URL}/orders`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(orderPayload)
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    const detail = Array.isArray(data.detail)
+      ? `Data pesanan tidak valid: ${data.detail.map(({ loc, msg }) => {
+        const field = loc?.slice(1).join('.') || 'pesanan';
+        const labels = {
+          customer_name: 'Nama penerima',
+          customer_phone: 'Nomor WhatsApp',
+          customer_address: 'Alamat',
+          city: 'Kota / Kabupaten',
+          items: 'Produk di keranjang',
+          payment_method: 'Metode pembayaran',
+          shipping_destination: 'Wilayah pengiriman',
+        };
+        const message = msg === 'Field required'
+          ? 'wajib diisi'
+          : msg.replace('String should have at least ', 'minimal ')
+            .replace(' characters', ' karakter')
+            .replace('String should have at most ', 'maksimal ')
+            .replace('Input should be ', 'harus ');
+        return `${labels[field] || field}: ${message}`;
+      }).join('; ')}`
+      : data.detail || 'Gagal membuat sesi pembayaran.';
+    throw new Error(detail);
   }
+  return data;
+}
+
+export async function fetchMyOrdersAPI(token) {
+  const res = await fetch(`${API_BASE_URL}/orders/mine`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.detail || 'Gagal memuat transaksi Anda.');
+  return data;
+}
+
+export async function fetchOrderPaymentStatusAPI(orderNumber, token) {
+  const res = await fetch(`${API_BASE_URL}/orders/${encodeURIComponent(orderNumber)}/payment-status`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.detail || 'Gagal memeriksa status pembayaran.');
+  return data;
+}
+
+export async function fetchPaymentConfigAPI() {
+  const res = await fetch(`${API_BASE_URL}/orders/payment-config`);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.detail || 'Pembayaran belum dikonfigurasi.');
+  return data;
 }
 
 // --- Auth API ---
@@ -283,12 +361,13 @@ export async function deleteFAQAPI(id) {
   return res.ok;
 }
 
-export async function fetchSiteSettingsAPI() {
+export async function fetchSiteSettingsAPI({ fallback = true } = {}) {
   try {
     const res = await fetch(`${API_BASE_URL}/content/settings`);
     if (!res.ok) throw new Error('Failed to fetch site settings');
     return await res.json();
   } catch (err) {
+    if (!fallback) throw err;
     return {
       announcement_text: "Gratis ongkir seluruh Jawa & subsidi ongkir luar pulau untuk pembelian Paket Bundling · Pembayaran QRIS, E-Wallet, & VA Bank",
       whatsapp_cs: "0812-3456-7890",

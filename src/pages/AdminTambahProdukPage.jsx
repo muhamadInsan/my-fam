@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { createProductAPI, fetchAdminProductAPI, updateProductAPI, uploadProductImagesAPI } from '../api/client';
+import { createProductAPI, fetchAdminProductAPI, fetchMasterDataAPI, updateProductAPI, uploadProductImagesAPI } from '../api/client';
 import { formatRupiah } from '../data/products';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
@@ -18,6 +18,7 @@ export default function AdminTambahProdukPage() {
 
   const [formData, setFormData] = useState({
     title: 'Petualangan Biota Laut Nusantara',
+    productType: 'buku-cerita',
     ageGroup: '4-6',
     format: 'board',
     price: 135000,
@@ -36,6 +37,23 @@ export default function AdminTambahProdukPage() {
     videoUrl: '',
   });
   const [uploadingImages, setUploadingImages] = useState(false);
+  const [masterOptions, setMasterOptions] = useState([]);
+  const [loadingMasterData, setLoadingMasterData] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    fetchMasterDataAPI(token)
+      .then(options => {
+        if (active) setMasterOptions(options);
+      })
+      .catch(error => {
+        if (active) setSaveError(error.message || 'Gagal memuat pilihan master data.');
+      })
+      .finally(() => {
+        if (active) setLoadingMasterData(false);
+      });
+    return () => { active = false; };
+  }, [token]);
 
   useEffect(() => {
     if (!slug) {
@@ -52,6 +70,12 @@ export default function AdminTambahProdukPage() {
         const specs = product.specs || [];
         setFormData({
           title: product.title || '',
+          productType: product.product_type || (
+            product.format === 'bundling' ? 'paket-bundling'
+              : product.format === 'wipe' ? 'buku-aktivitas'
+                : ['komik', 'ensiklopedia'].includes(product.format) ? 'buku-pengetahuan'
+                  : 'buku-cerita'
+          ),
           ageGroup: product.ageGroup || product.age_group || '1-3',
           format: product.format || 'board',
           price: Number(product.price) || 0,
@@ -148,6 +172,10 @@ export default function AdminTambahProdukPage() {
       showToast('Tunggu sampai unggahan gambar selesai.', 'error');
       return;
     }
+    if (loadingMasterData || !masterOptions.length) {
+      setSaveError('Pilihan master data belum tersedia. Muat ulang halaman atau periksa koneksi.');
+      return;
+    }
     if (videoUrl) {
       try {
         new URL(videoUrl);
@@ -165,20 +193,28 @@ export default function AdminTambahProdukPage() {
     setSaveBanner(null);
     setSubmitting(true);
     try {
+      const selectedType = masterOptions.find(option =>
+        option.category === 'product_type' && option.value === formData.productType
+      );
+      const selectedAge = masterOptions.find(option =>
+        option.category === 'age_group' && option.value === formData.ageGroup
+      );
+      const selectedFormat = masterOptions.find(option =>
+        option.category === 'format' && option.value === formData.format
+      );
+      if (!selectedType || !selectedAge || !selectedFormat) {
+        throw new Error('Jenis produk, target usia, atau format fisik tidak valid. Periksa kembali pilihan master data.');
+      }
       const payload = {
         title,
         short_title: title,
+        product_type: selectedType.value,
+        product_type_label: selectedType.label,
         age_group: formData.ageGroup,
-        age_label: `Usia ${formData.ageGroup} Thn`,
-        age_full_label: `Usia ${formData.ageGroup} Tahun`,
+        age_label: selectedAge.label,
+        age_full_label: selectedAge.label,
         format: formData.format,
-        format_label: {
-          board: 'Board Book',
-          wipe: 'Wipe-Clean',
-          komik: 'Komik Sains',
-          ensiklopedia: 'Ensiklopedia',
-          bundling: 'Paket Bundling',
-        }[formData.format] || 'Buku Edukasi',
+        format_label: selectedFormat.label,
         price: Number(formData.price),
         stock: Number(formData.stock),
         status: slug ? formData.status : actionType === 'publish' ? 'Aktif' : 'Draf',
@@ -216,6 +252,14 @@ export default function AdminTambahProdukPage() {
   if (loadingProduct) {
     return <main className="flex-1 px-gutter-md py-20 text-center font-body text-body-md text-light-on-surface-variant">Memuat produk...</main>;
   }
+
+  const choicesFor = (category, selectedValue) => {
+    const activeChoices = masterOptions.filter(option => option.category === category && option.is_active);
+    const selectedChoice = masterOptions.find(option => option.category === category && option.value === selectedValue);
+    return selectedChoice && !activeChoices.some(option => option.value === selectedValue)
+      ? [...activeChoices, selectedChoice]
+      : activeChoices;
+  };
 
   return (
     <main className="flex-1 max-w-[1280px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl">
@@ -294,33 +338,54 @@ export default function AdminTambahProdukPage() {
 
             <div className="grid grid-cols-2 gap-gutter-md">
               <div>
+                <label className="font-label text-label-sm text-light-on-surface block mb-1">Jenis Produk *</label>
+                <select
+                  required
+                  value={formData.productType}
+                  disabled={loadingMasterData}
+                  onChange={(e) => setFormData({ ...formData, productType: e.target.value })}
+                  className="w-full min-h-[44px] px-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low font-body text-body-md focus:border-light-primary focus:outline-none disabled:opacity-60"
+                >
+                  {choicesFor('product_type', formData.productType).map(option => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}{!option.is_active ? ' (Nonaktif)' : ''}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
                 <label className="font-label text-label-sm text-light-on-surface block mb-1">Target Usia *</label>
                 <select
+                  required
                   value={formData.ageGroup}
+                  disabled={loadingMasterData}
                   onChange={(e) => setFormData({ ...formData, ageGroup: e.target.value })}
-                  className="w-full min-h-[44px] px-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low font-body text-body-md focus:border-light-primary focus:outline-none"
+                  className="w-full min-h-[44px] px-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low font-body text-body-md focus:border-light-primary focus:outline-none disabled:opacity-60"
                 >
-                  <option value="1-3">Usia 1–3 Tahun (Balita)</option>
-                  <option value="4-6">Usia 4–6 Tahun (Prasekolah/TK)</option>
-                  <option value="7-9">Usia 7–9 Tahun (SD Awal)</option>
-                  <option value="10-12">Usia 10–12 Tahun (Praremaja)</option>
+                  {choicesFor('age_group', formData.ageGroup).map(option => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}{!option.is_active ? ' (Nonaktif)' : ''}
+                    </option>
+                  ))}
                 </select>
               </div>
+            </div>
 
-              <div>
-                <label className="font-label text-label-sm text-light-on-surface block mb-1">Format Fisik *</label>
-                <select
-                  value={formData.format}
-                  onChange={(e) => setFormData({ ...formData, format: e.target.value })}
-                  className="w-full min-h-[44px] px-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low font-body text-body-md focus:border-light-primary focus:outline-none"
-                >
-                  <option value="board">Board Book Tebal</option>
-                  <option value="wipe">Wipe-Clean (Tulis-Hapus)</option>
-                  <option value="komik">Komik Sains</option>
-                  <option value="ensiklopedia">Ensiklopedia / Hardcover</option>
-                  <option value="bundling">Paket Bundling</option>
-                </select>
-              </div>
+            <div>
+              <label className="font-label text-label-sm text-light-on-surface block mb-1">Format Fisik *</label>
+              <select
+                required
+                value={formData.format}
+                disabled={loadingMasterData}
+                onChange={(e) => setFormData({ ...formData, format: e.target.value })}
+                className="w-full min-h-[44px] px-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low font-body text-body-md focus:border-light-primary focus:outline-none disabled:opacity-60"
+              >
+                {choicesFor('format', formData.format).map(option => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}{!option.is_active ? ' (Nonaktif)' : ''}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div>

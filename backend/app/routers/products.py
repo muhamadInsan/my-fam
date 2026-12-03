@@ -11,7 +11,7 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 from sqlalchemy.orm import Session
 from ..database import get_db
 from ..dependencies import admin_required
-from ..models import Product, User
+from ..models import MasterDataOption, Product, User
 from ..schemas import ProductCreate, ProductUpdate, ProductOut
 
 router = APIRouter(prefix="/products", tags=["Products"])
@@ -32,6 +32,8 @@ def product_to_dict(p: Product) -> dict:
         "age_group": p.age_group,
         "age_label": p.age_label or f"Usia {p.age_group} Thn",
         "age_full_label": p.age_full_label or f"Usia {p.age_group} Tahun",
+        "product_type": p.product_type or "buku-cerita",
+        "product_type_label": p.product_type_label or "Buku Cerita",
         "format": p.format,
         "format_label": p.format_label or "Buku Edukasi",
         "price": p.price,
@@ -90,6 +92,17 @@ def _process_image(content: bytes) -> tuple[bytes, str, str]:
             raise HTTPException(status_code=413, detail="Gambar tidak dapat dikompres hingga batas 3 MB.")
         image = image.resize((max(1, int(width * 0.8)), max(1, int(height * 0.8))), Image.Resampling.LANCZOS)
         quality = 75
+
+
+def _get_product_type(db: Session, value: str) -> MasterDataOption:
+    option = db.query(MasterDataOption).filter(
+        MasterDataOption.category == "product_type",
+        MasterDataOption.value == value,
+        MasterDataOption.is_active.is_(True),
+    ).first()
+    if not option:
+        raise HTTPException(status_code=422, detail="Jenis produk tidak valid atau sudah dinonaktifkan.")
+    return option
 
 @router.post("/admin/images", status_code=201)
 async def upload_product_images(
@@ -213,6 +226,7 @@ def get_product(id_or_slug: str, db: Session = Depends(get_db)):
 
 @router.post("", response_model=ProductOut, status_code=201)
 def create_product(payload: ProductCreate, db: Session = Depends(get_db), admin: User = Depends(admin_required)) -> ProductOut:
+    product_type = _get_product_type(db, payload.product_type)
     slug = payload.slug
     if not slug:
         slug = re.sub(r'[^a-zA-Z0-9]+', '-', payload.title.lower()).strip('-')
@@ -231,6 +245,8 @@ def create_product(payload: ProductCreate, db: Session = Depends(get_db), admin:
         age_group=payload.age_group,
         age_label=payload.age_label or f"Usia {payload.age_group} Thn",
         age_full_label=payload.age_full_label or f"Usia {payload.age_group} Tahun",
+        product_type=product_type.value,
+        product_type_label=product_type.label,
         format=payload.format,
         format_label=payload.format_label or "Buku Edukasi",
         price=payload.price,
@@ -269,6 +285,9 @@ def update_product(id_or_slug: str, payload: ProductUpdate, db: Session = Depend
         raise HTTPException(status_code=404, detail="Produk tidak ditemukan")
 
     data = payload.dict(exclude_unset=True)
+    if "product_type" in data:
+        product_type = _get_product_type(db, data["product_type"])
+        data["product_type_label"] = product_type.label
     if "images" in data:
         images = data.pop("images") or []
         prod.images = images

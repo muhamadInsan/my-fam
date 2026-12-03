@@ -1,6 +1,6 @@
 import datetime
 import json
-from sqlalchemy import Column, Integer, String, Float, Boolean, Text, DateTime
+from sqlalchemy import Column, ForeignKey, Integer, String, Float, Boolean, Text, DateTime, UniqueConstraint
 from .database import Base
 
 class Product(Base):
@@ -13,6 +13,8 @@ class Product(Base):
     age_group = Column(String, index=True) # "1-3", "4-6", "7-9", "10-12"
     age_label = Column(String)
     age_full_label = Column(String)
+    product_type = Column(String, default="buku-cerita", index=True, nullable=False)
+    product_type_label = Column(String, default="Buku Cerita", nullable=False)
     format = Column(String, index=True) # "board", "wipe", "komik", "ensiklopedia", "bundling"
     format_label = Column(String)
     price = Column(Integer)
@@ -69,6 +71,21 @@ class Product(Base):
         self.specs_json = json.dumps(val or [])
 
 
+class MasterDataOption(Base):
+    __tablename__ = "master_data_options"
+    __table_args__ = (
+        UniqueConstraint("category", "value", name="uq_master_data_category_value"),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    category = Column(String, index=True, nullable=False)
+    value = Column(String, nullable=False)
+    label = Column(String, nullable=False)
+    sort_order = Column(Integer, default=0, nullable=False)
+    is_active = Column(Boolean, default=True, nullable=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+
 class Voucher(Base):
     __tablename__ = "vouchers"
 
@@ -101,6 +118,14 @@ class Order(Base):
     discount_amount = Column(Integer, default=0)
     grand_total = Column(Integer)
     status = Column(String, default="Menunggu Pembayaran")
+    payment_status = Column(String, default="pending", index=True)
+    midtrans_transaction_id = Column(String, nullable=True)
+    midtrans_snap_token = Column(String, nullable=True)
+    payment_redirect_url = Column(Text, nullable=True)
+    payment_type = Column(String, nullable=True)
+    payment_expires_at = Column(DateTime, nullable=True)
+    payment_updated_at = Column(DateTime, nullable=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=True, index=True)
     items_json = Column(Text, default="[]")
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
 

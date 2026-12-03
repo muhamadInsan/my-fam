@@ -1,20 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { fetchSiteSettingsAPI } from '../api/client';
-
-function getWhatsAppUrl(phone) {
-  const digits = phone.replace(/\D/g, '');
-  if (digits.length < 8 || digits.length > 15) return null;
-
-  const internationalNumber = digits.startsWith('00')
-    ? digits.slice(2)
-    : digits.startsWith('0')
-      ? `62${digits.slice(1)}`
-      : digits.startsWith('8')
-        ? `62${digits}`
-        : digits;
-
-  return `https://wa.me/${internationalNumber}`;
-}
+import { getWhatsAppUrl } from '../utils/whatsapp';
 
 export default function WhatsAppFloatingButton() {
   const [phone, setPhone] = useState('');
